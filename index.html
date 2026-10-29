@@ -3,7 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexander Chikvaidze</title>
+<title>Alexander Chikvaidze — Georgian Filmmaker, Cinematographer &amp; VFX Artist | NYC</title>
+<meta name="description" content="Alexander Chikvaidze is a Georgian filmmaker based in New York City: cinematographer and VFX/CGI artist, and founder of the production company TRELIAZORI. Director of the short films Aegis of the Abyss and Thanatos Palace Hotel.">
+<meta name="author" content="Alexander Chikvaidze">
+<link rel="canonical" href="https://treliazori.com/">
+<meta property="og:type" content="profile">
+<meta property="og:title" content="Alexander Chikvaidze — Georgian Filmmaker, Cinematographer &amp; VFX Artist">
+<meta property="og:description" content="Georgian filmmaker, cinematographer and VFX/CGI artist based in New York City. TRELIAZORI is his production company.">
+<meta property="og:url" content="https://treliazori.com/">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://treliazori.com/#alexander-chikvaidze",
+      "name": "Alexander Chikvaidze",
+      "alternateName": "Alex Chikvaidze",
+      "url": "https://treliazori.com/",
+      "email": "mailto:alexander@treliazori.com",
+      "nationality": {"@type": "Country", "name": "Georgia"},
+      "homeLocation": {"@type": "Place", "name": "New York City, New York, USA"},
+      "jobTitle": ["Filmmaker", "Cinematographer", "VFX/CGI Artist"],
+      "description": "Alexander Chikvaidze is a Georgian filmmaker based in New York City. He works as a cinematographer (director of photography) and VFX/CGI artist, and runs the production company TRELIAZORI. His short films include Aegis of the Abyss and Thanatos Palace Hotel.",
+      "worksFor": {"@id": "https://treliazori.com/#treliazori"},
+      "knowsAbout": ["Filmmaking", "Cinematography", "Visual effects", "CGI", "3D camera tracking", "Compositing", "3D modeling and texturing", "Rotoscoping", "Rigging and animation", "Underwater cinematography"],
+      "sameAs": ["https://www.instagram.com/alexander.chikvaidze/"]
+    },
+    {
+      "@type": "Organization",
+      "@id": "https://treliazori.com/#treliazori",
+      "name": "TRELIAZORI",
+      "description": "Film production company founded by Georgian filmmaker Alexander Chikvaidze, based in New York City.",
+      "url": "https://treliazori.com/",
+      "founder": {"@id": "https://treliazori.com/#alexander-chikvaidze"},
+      "location": {"@type": "Place", "name": "New York City, New York, USA"}
+    },
+    {
+      "@type": "Movie",
+      "name": "Aegis of the Abyss",
+      "genre": "Short film",
+      "creator": {"@id": "https://treliazori.com/#alexander-chikvaidze"},
+      "productionCompany": {"@id": "https://treliazori.com/#treliazori"}
+    },
+    {
+      "@type": "Movie",
+      "name": "Thanatos Palace Hotel",
+      "genre": "Short film",
+      "creator": {"@id": "https://treliazori.com/#alexander-chikvaidze"},
+      "productionCompany": {"@id": "https://treliazori.com/#treliazori"}
+    }
+  ]
+}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -109,7 +161,6 @@
     width:100%;
     height:100%;
     object-fit:cover;
-    object-position:center 32%;
     opacity:0;
     transform:scale(1.08);
     transition:opacity 1.8s ease, transform 9s ease;
@@ -119,28 +170,6 @@
   .hero-bg img.active{
     opacity:1;
     transform:scale(1);
-  }
-
-  @media(max-width:640px){
-    /* Tall, narrow phone screens vs. wide landscape photos: pinning
-       height:100vh + object-fit:contain left the photo floating as a
-       small island with huge empty bars above/below it. Shrinking the
-       hero's height instead (so the box is closer to the photo's own
-       aspect ratio) lets us go back to object-fit:cover — the photo
-       fills the frame edge-to-edge with no dead space, and biasing the
-       crop toward the upper third keeps faces/subjects in frame. */
-    header.hero{
-      min-height:72vh;
-      padding-bottom:6vh;
-    }
-    .hero-bg img{
-      object-fit:cover;
-      object-position:center 30%;
-      transform:scale(1.04);
-    }
-    .hero-bg img.active{
-      transform:scale(1);
-    }
   }
 
   .hero-bg::after{
@@ -856,11 +885,11 @@
 
 <footer id="contact">
   <div class="wrap">
-    <h2 class="footer-title">Let's shoot<br>something — <a href="mailto:hello@example.com">Alexander@treliazori.com</a></h2>
+    <h2 class="footer-title">Let's shoot<br>something — <a href="mailto:alexander@treliazori.com">Alexander@treliazori.com</a></h2>
     <div class="footer-grid">
       <span>© 2026 TRELIAZORI</span>
       <div class="footer-links">
-        <a href="https://www.instagram.com/alexander.chikvaidze?srtk=cTl0b2JvOWFrYTVo&utm_source=qr">Instagram</a>
+        <a href="https://www.instagram.com/alexander.chikvaidze/" target="_blank" rel="me noopener noreferrer">Instagram</a>
         <a href="#">Vimeo</a>
         <a href="#">IMDB</a>
       </div>
@@ -985,41 +1014,6 @@
   });
   document.addEventListener('keydown', function(e){
     if(e.key === 'Escape') closeLightbox();
-  });
-
-  // ---------- FORCE VIDEO COVER FRAME ON MOBILE ----------
-  // Many mobile browsers (iOS Safari especially) will fetch the video
-  // metadata but never actually paint a frame until the video is
-  // scrubbed or played, so the tile stays on the placeholder pattern
-  // forever. Nudging currentTime forward by a hair forces a frame to
-  // decode and render as a "cover image" without autoplaying anything.
-  document.querySelectorAll('.tile-frame video').forEach(function(video){
-    function paintFrame(){
-      if(video.readyState >= 1 && video.currentTime === 0){
-        try{ video.currentTime = 0.05; }catch(e){}
-      }
-    }
-    video.addEventListener('loadedmetadata', paintFrame);
-    video.addEventListener('loadeddata', paintFrame);
-    video.addEventListener('seeked', function(){
-      video.classList.add('frame-ready');
-    });
-    // Some mobile browsers (data-saver mode especially) won't fetch
-    // ANY video bytes on preload="metadata" over cellular. load()
-    // re-kicks that fetch once the tile is actually in view.
-    if('IntersectionObserver' in window){
-      var vidIO = new IntersectionObserver(function(entries){
-        entries.forEach(function(entry){
-          if(entry.isIntersecting){
-            entry.target.load();
-            vidIO.unobserve(entry.target);
-          }
-        });
-      }, {rootMargin:'200px'});
-      vidIO.observe(video);
-    } else {
-      video.load();
-    }
   });
 
   document.querySelectorAll('[data-vfx]').forEach(function(slider){
