@@ -3,59 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Alexander Chikvaidze</title>
-<meta name="description" content="Alexander Chikvaidze is a Georgian filmmaker based in New York City: cinematographer and VFX/CGI artist, and founder of the production company TRELIAZORI. Director of the short films Aegis of the Abyss and Thanatos Palace Hotel.">
-<meta name="author" content="Alexander Chikvaidze">
-<link rel="canonical" href="https://treliazori.com/">
-<meta property="og:type" content="profile">
-<meta property="og:title" content="Alexander Chikvaidze — Georgian Filmmaker, Cinematographer &amp; VFX Artist">
-<meta property="og:description" content="Georgian filmmaker, cinematographer and VFX/CGI artist based in New York City. TRELIAZORI is his production company.">
-<meta property="og:url" content="https://treliazori.com/">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@graph": [
-    {
-      "@type": "Person",
-      "@id": "https://treliazori.com/#alexander-chikvaidze",
-      "name": "Alexander Chikvaidze",
-      "alternateName": "Alex Chikvaidze",
-      "url": "https://treliazori.com/",
-      "email": "mailto:alexander@treliazori.com",
-      "nationality": {"@type": "Country", "name": "Georgia"},
-      "homeLocation": {"@type": "Place", "name": "New York City, New York, USA"},
-      "jobTitle": ["Filmmaker", "Cinematographer", "VFX/CGI Artist"],
-      "description": "Alexander Chikvaidze is a Georgian filmmaker based in New York City. He works as a cinematographer (director of photography) and VFX/CGI artist, and runs the production company TRELIAZORI. His short films include Aegis of the Abyss and Thanatos Palace Hotel.",
-      "worksFor": {"@id": "https://treliazori.com/#treliazori"},
-      "knowsAbout": ["Filmmaking", "Cinematography", "Visual effects", "CGI", "3D camera tracking", "Compositing", "3D modeling and texturing", "Rotoscoping", "Rigging and animation", "Underwater cinematography"],
-      "sameAs": ["https://www.instagram.com/alexander.chikvaidze/"]
-    },
-    {
-      "@type": "Organization",
-      "@id": "https://treliazori.com/#treliazori",
-      "name": "TRELIAZORI",
-      "description": "Film production company founded by Georgian filmmaker Alexander Chikvaidze, based in New York City.",
-      "url": "https://treliazori.com/",
-      "founder": {"@id": "https://treliazori.com/#alexander-chikvaidze"},
-      "location": {"@type": "Place", "name": "New York City, New York, USA"}
-    },
-    {
-      "@type": "Movie",
-      "name": "Aegis of the Abyss",
-      "genre": "Short film",
-      "creator": {"@id": "https://treliazori.com/#alexander-chikvaidze"},
-      "productionCompany": {"@id": "https://treliazori.com/#treliazori"}
-    },
-    {
-      "@type": "Movie",
-      "name": "Thanatos Palace Hotel",
-      "genre": "Short film",
-      "creator": {"@id": "https://treliazori.com/#alexander-chikvaidze"},
-      "productionCompany": {"@id": "https://treliazori.com/#treliazori"}
-    }
-  ]
-}
-</script>
+<title>Alex — Cinematography &amp; VFX</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -134,6 +82,10 @@
 
   @media(max-width:640px){
     .nav-links{gap:20px;}
+  }
+  @media(max-width:600px){
+    .nav-mark{display:none;}
+    .nav-links{width:100%;justify-content:space-between;gap:10px;font-size:11px;}
   }
 
   /* ---------- HERO ---------- */
@@ -526,6 +478,162 @@
     appearance:none;
   }
 
+  /* ---------- NUKE PLUGINS ---------- */
+
+  .plugin-list{
+    display:flex;
+    flex-direction:column;
+    gap:40px;
+  }
+
+  .plugin-card{
+    display:grid;
+    grid-template-columns:1.1fr 1fr;
+    gap:48px;
+    padding:44px;
+    background:var(--surface);
+    border:1px solid var(--line);
+  }
+
+  .plugin-card > *{min-width:0;}
+
+  @media(max-width:900px){
+    .plugin-card{grid-template-columns:1fr;gap:32px;padding:28px;}
+  }
+  @media(max-width:640px){
+    .plugin-card{padding:22px;}
+  }
+
+  .plugin-top{
+    display:flex;
+    align-items:baseline;
+    gap:14px;
+    flex-wrap:wrap;
+    margin-bottom:16px;
+  }
+
+  .plugin-name{
+    font-family:var(--font-display);
+    font-weight:300;
+    font-style:italic;
+    font-size:clamp(26px,3vw,38px);
+  }
+
+  .plugin-version{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--accent);
+    border:1px solid var(--accent);
+    padding:3px 8px;
+  }
+
+  .plugin-desc{
+    font-size:14.5px;
+    line-height:1.75;
+    color:var(--muted);
+    margin-bottom:24px;
+    max-width:48ch;
+  }
+
+  .plugin-features{
+    list-style:none;
+    font-family:var(--font-mono);
+    font-size:12px;
+    line-height:2;
+    color:var(--ink);
+    border-left:1px solid var(--line);
+    padding-left:14px;
+    margin-bottom:28px;
+  }
+
+  .plugin-features li::before{
+    content:'— ';
+    color:var(--accent);
+  }
+
+  .plugin-compat{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted);
+    letter-spacing:.06em;
+  }
+
+  .plugin-side{
+    display:flex;
+    flex-direction:column;
+    gap:20px;
+  }
+
+  .plugin-download{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    gap:10px;
+    padding:16px 26px;
+    background:var(--accent);
+    color:#fff;
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    transition:background .25s ease;
+    align-self:flex-start;
+  }
+  .plugin-download:hover{background:#cf6347;}
+  .plugin-download svg{width:14px;height:14px;fill:currentColor;}
+
+  .plugin-install-label{
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    color:var(--muted);
+    text-transform:uppercase;
+  }
+
+  .plugin-code{
+    position:relative;
+    background:var(--bg);
+    border:1px solid var(--line);
+    padding:18px 18px 18px;
+    font-family:var(--font-mono);
+    font-size:11.5px;
+    line-height:1.8;
+    color:var(--ink);
+  }
+
+  .plugin-code-scroll{
+    white-space:pre;
+    overflow-x:auto;
+    padding-right:60px;
+  }
+
+  .plugin-copy{
+    position:absolute;
+    top:8px;right:8px;
+    background:var(--surface);
+    border:1px solid var(--line);
+    color:var(--muted);
+    font-family:var(--font-mono);
+    font-size:10.5px;
+    letter-spacing:.08em;
+    padding:5px 9px;
+    cursor:pointer;
+  }
+  .plugin-copy:hover{color:var(--ink);border-color:var(--ink);}
+
+  .plugin-steps{
+    font-size:13.5px;
+    line-height:1.8;
+    color:var(--muted);
+    padding-left:18px;
+  }
+  .plugin-steps code{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--ink);
+  }
+
   /* ---------- FOOTER ---------- */
 
   footer{
@@ -633,6 +741,7 @@
     <a href="#stills">Stills</a>
     <a href="#clips">Motion</a>
     <a href="#vfx">VFX</a>
+    <a href="#plugins">Plugins</a>
     <a href="#contact">Contact</a>
   </div>
 </nav>
@@ -666,7 +775,7 @@
           
           <div class="tile-meta">
             <div><span>Camera</span><span>RED Komodo 6K</span></div>
-            <div><span>Lens</span><span>Zenit Helios 44-2 58mm</span></div>
+            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
             
           </div>
         </div>
@@ -692,7 +801,7 @@
          
           <div class="tile-meta">
             <div><span>Camera</span><span>Canon EOS C100 MK I</span></div>
-            <div><span>Lens</span><span>Zenit Helios 44-2 58mm</span></div>
+            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
             
           </div>
         </div>
@@ -718,7 +827,7 @@
           
           <div class="tile-meta">
             <div><span>Camera</span><span>RED Komodo 6K</span></div>
-            <div><span>Lens</span><span>Zenit Helios 44-2 58mm</span></div>
+            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
             
           </div>
         </div>
@@ -731,7 +840,7 @@
           
           <div class="tile-meta">
             <div><span>Camera</span><span>RED Komodo 6K</span></div>
-            <div><span>Lens</span><span>Zenit Helios 44-2 58mm</span></div>
+            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
             
           </div>
         </div>
@@ -883,13 +992,28 @@
   </div>
 </section>
 
+<section id="plugins">
+  <div class="wrap">
+    <div class="section-head reveal">
+      <div>
+        <span class="section-eyebrow">Free tools</span>
+        <h2 class="section-title">Nuke Plugins</h2>
+      </div>
+      <p class="section-note">Tools I built for my own comps. Free to download and use.</p>
+    </div>
+
+    <!-- Cards are generated from plugins/plugins.js -->
+    <div class="plugin-list" id="plugin-list"></div>
+  </div>
+</section>
+
 <footer id="contact">
   <div class="wrap">
-    <h2 class="footer-title">Let's shoot<br>something — <a href="mailto:alexander@treliazori.com">Alexander@treliazori.com</a></h2>
+    <h2 class="footer-title">Let's shoot<br>something — <a href="mailto:Alexander@treliazori.com">Alexander@treliazori.com</a></h2>
     <div class="footer-grid">
       <span>© 2026 TRELIAZORI</span>
       <div class="footer-links">
-        <a href="https://www.instagram.com/alexander.chikvaidze/" target="_blank" rel="me noopener noreferrer">Instagram</a>
+        <a href="#">Instagram</a>
         <a href="#">Vimeo</a>
         <a href="#">IMDB</a>
       </div>
@@ -1032,6 +1156,74 @@
 
     set(50);
   });
+
+</script>
+
+<script src="plugins/plugins.js"></script>
+<script>
+
+  // ---------- NUKE PLUGINS ----------
+  (function(){
+    var list = document.getElementById('plugin-list');
+    var plugins = window.TRELIAZORI_PLUGINS || [];
+    if(!list) return;
+    if(!plugins.length){
+      document.getElementById('plugins').style.display = 'none';
+      return;
+    }
+
+    function esc(t){
+      var d = document.createElement('div');
+      d.textContent = t == null ? '' : String(t);
+      return d.innerHTML;
+    }
+
+    plugins.forEach(function(p){
+      var card = document.createElement('div');
+      card.className = 'plugin-card reveal';
+      var fileName = (p.file || '').split('/').pop();
+      card.innerHTML =
+        '<div>' +
+          '<div class="plugin-top">' +
+            '<h3 class="plugin-name">' + esc(p.name) + '</h3>' +
+            '<span class="plugin-version">v' + esc(p.version) + '</span>' +
+          '</div>' +
+          '<p class="plugin-desc">' + esc(p.description) + '</p>' +
+          '<ul class="plugin-features">' +
+            (p.features || []).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') +
+          '</ul>' +
+          '<div class="plugin-compat">' + esc(p.compatibility) + (p.date ? ' · ' + esc(p.date) : '') + '</div>' +
+        '</div>' +
+        '<div class="plugin-side">' +
+          '<a class="plugin-download" href="' + esc(p.file) + '" download="' + esc(fileName) + '">' +
+            '<svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4zM5 18h14v2H5z"/></svg>Download' +
+          '</a>' +
+          '<span class="plugin-install-label">Install</span>' +
+          '<ol class="plugin-steps">' +
+            '<li>Unzip and copy the <code>.py</code> file into your <code>.nuke</code> folder.</li>' +
+            '<li>Add these lines to <code>.nuke/menu.py</code>:</li>' +
+          '</ol>' +
+          '<div class="plugin-code"><button class="plugin-copy" type="button">COPY</button><div class="plugin-code-scroll">' + esc(p.install) + '</div></div>' +
+          '<ol class="plugin-steps" start="3"><li>Restart Nuke, press <code>Tab</code> and search for the tool.</li></ol>' +
+        '</div>';
+      list.appendChild(card);
+      io.observe(card);
+
+      var btn = card.querySelector('.plugin-copy');
+      btn.addEventListener('click', function(){
+        var text = p.install || '';
+        function done(){ btn.textContent = 'COPIED'; setTimeout(function(){ btn.textContent = 'COPY'; }, 1500); }
+        if(navigator.clipboard && window.isSecureContext){
+          navigator.clipboard.writeText(text).then(done);
+        } else {
+          var ta = document.createElement('textarea');
+          ta.value = text; document.body.appendChild(ta); ta.select();
+          try{ document.execCommand('copy'); done(); }catch(e){}
+          document.body.removeChild(ta);
+        }
+      });
+    });
+  })();
 
 </script>
 

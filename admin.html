@@ -1,0 +1,708 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>TRELIAZORI — Plugin Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#121110;
+    --surface:#1c1a16;
+    --ink:#efece3;
+    --muted:#8b8577;
+    --line:#2e2b23;
+    --accent:#b8543b;
+    --ok:#7fa36b;
+    --font-display:'Fraunces', serif;
+    --font-body:'Inter', sans-serif;
+    --font-mono:'IBM Plex Mono', monospace;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    background:var(--bg);
+    color:var(--ink);
+    font-family:var(--font-body);
+    -webkit-font-smoothing:antialiased;
+    padding:6vh 4vw 10vh;
+  }
+  a{color:inherit;}
+  .wrap{max-width:1100px;margin:0 auto;}
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    gap:24px;
+    padding-bottom:28px;
+    border-bottom:1px solid var(--line);
+    margin-bottom:48px;
+  }
+  .eyebrow{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.14em;
+    color:var(--accent);
+    text-transform:uppercase;
+    display:block;
+    margin-bottom:12px;
+  }
+  h1{
+    font-family:var(--font-display);
+    font-weight:300;
+    font-size:clamp(32px,5vw,56px);
+    letter-spacing:-.01em;
+  }
+  .back{
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--muted);
+    text-decoration:none;
+  }
+  .back:hover{color:var(--ink);}
+
+  .panel{
+    background:var(--surface);
+    border:1px solid var(--line);
+    padding:36px;
+    margin-bottom:32px;
+  }
+  @media(max-width:640px){ .panel{padding:22px;} }
+
+  h2{
+    font-family:var(--font-display);
+    font-weight:300;
+    font-style:italic;
+    font-size:26px;
+    margin-bottom:6px;
+  }
+  .hint{
+    font-size:13.5px;
+    line-height:1.7;
+    color:var(--muted);
+    margin-bottom:26px;
+    max-width:70ch;
+  }
+  .hint code{font-family:var(--font-mono);font-size:12px;color:var(--ink);}
+
+  .fields{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:20px 24px;
+  }
+  .fields .full{grid-column:1 / -1;}
+  @media(max-width:700px){ .fields{grid-template-columns:1fr;} }
+
+  label{
+    display:block;
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    color:var(--muted);
+    margin-bottom:8px;
+  }
+  input[type=text], input[type=password], textarea{
+    width:100%;
+    background:var(--bg);
+    border:1px solid var(--line);
+    color:var(--ink);
+    font-family:var(--font-mono);
+    font-size:13px;
+    padding:12px 14px;
+    outline:none;
+    transition:border-color .2s ease;
+  }
+  input:focus, textarea:focus{border-color:var(--accent);}
+  textarea{resize:vertical;min-height:90px;line-height:1.6;}
+
+  .check{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-size:13px;
+    color:var(--muted);
+    text-transform:none;
+    letter-spacing:0;
+    font-family:var(--font-body);
+    margin:0;
+    cursor:pointer;
+  }
+
+  .drop{
+    border:1px dashed var(--muted);
+    padding:34px 20px;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:12.5px;
+    color:var(--muted);
+    cursor:pointer;
+    transition:border-color .2s ease, color .2s ease;
+  }
+  .drop:hover, .drop.over{border-color:var(--accent);color:var(--ink);}
+  .drop strong{color:var(--ink);font-weight:500;}
+  .drop input{display:none;}
+
+  .row{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+    align-items:center;
+    margin-top:26px;
+  }
+
+  button{
+    font-family:var(--font-mono);
+    font-size:12px;
+    letter-spacing:.12em;
+    text-transform:uppercase;
+    padding:14px 22px;
+    border:1px solid var(--line);
+    background:transparent;
+    color:var(--ink);
+    cursor:pointer;
+    transition:background .2s ease, border-color .2s ease;
+  }
+  button:hover{border-color:var(--ink);}
+  button.primary{background:var(--accent);border-color:var(--accent);color:#fff;}
+  button.primary:hover{background:#cf6347;border-color:#cf6347;}
+  button:disabled{opacity:.45;cursor:not-allowed;}
+  button.small{padding:8px 12px;font-size:10.5px;}
+  button.danger:hover{border-color:var(--accent);color:var(--accent);}
+
+  .status{
+    font-family:var(--font-mono);
+    font-size:12px;
+    line-height:1.9;
+    color:var(--muted);
+    margin-top:22px;
+    white-space:pre-wrap;
+  }
+  .status .ok{color:var(--ok);}
+  .status .err{color:var(--accent);}
+
+  .plist{display:flex;flex-direction:column;}
+  .pitem{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    padding:18px 0;
+    border-top:1px solid var(--line);
+  }
+  .pitem:last-child{border-bottom:1px solid var(--line);}
+  .pname{
+    font-family:var(--font-display);
+    font-style:italic;
+    font-size:20px;
+  }
+  .pmeta{
+    font-family:var(--font-mono);
+    font-size:11px;
+    color:var(--muted);
+    margin-top:4px;
+    word-break:break-all;
+  }
+  .pactions{display:flex;gap:8px;flex-shrink:0;}
+  .empty{font-family:var(--font-mono);font-size:12px;color:var(--muted);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div>
+      <span class="eyebrow">Private</span>
+      <h1>Plugin Manager</h1>
+    </div>
+    <a class="back" href="index.html#plugins">← Back to site</a>
+  </header>
+
+  <!-- ---------- CONNECTION ---------- -->
+  <div class="panel">
+    <h2>GitHub connection</h2>
+    <p class="hint">
+      Uploads are committed straight to your website's GitHub repository. The token is only kept
+      in this browser and is never saved into the site's files. Create a <b>fine-grained</b> token at
+      <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">github.com/settings/personal-access-tokens</a>
+      with access to <b>only this repository</b> and <code>Contents: Read and write</code> permission.
+    </p>
+    <div class="fields">
+      <div>
+        <label for="owner">GitHub username</label>
+        <input type="text" id="owner" placeholder="your-username" autocomplete="off">
+      </div>
+      <div>
+        <label for="repo">Repository</label>
+        <input type="text" id="repo" placeholder="your-username.github.io" autocomplete="off">
+      </div>
+      <div>
+        <label for="branch">Branch</label>
+        <input type="text" id="branch" value="main" autocomplete="off">
+      </div>
+      <div>
+        <label for="token">Access token</label>
+        <input type="password" id="token" placeholder="github_pat_…" autocomplete="off">
+      </div>
+      <div class="full">
+        <label class="check"><input type="checkbox" id="remember"> Remember the token on this device</label>
+      </div>
+    </div>
+    <div class="row">
+      <button class="primary" id="connect">Connect</button>
+      <button id="forget">Forget token</button>
+    </div>
+    <div class="status" id="conn-status"></div>
+  </div>
+
+  <!-- ---------- CURRENT PLUGINS ---------- -->
+  <div class="panel">
+    <h2>Published plugins</h2>
+    <p class="hint">What's on the site right now. <b>Edit</b> loads a plugin into the form below so you can change its text or upload a new version.</p>
+    <div class="plist" id="plist"><span class="empty">Connect to load your plugins.</span></div>
+  </div>
+
+  <!-- ---------- UPLOAD ---------- -->
+  <div class="panel">
+    <h2 id="form-title">Upload a plugin</h2>
+    <p class="hint">Using the same name as a published plugin replaces it (for new versions). Changes appear on the site about a minute after uploading, once GitHub Pages rebuilds.</p>
+    <div class="fields">
+      <div>
+        <label for="p-name">Name</label>
+        <input type="text" id="p-name" placeholder="Treliazori MyGizmo">
+      </div>
+      <div>
+        <label for="p-version">Version</label>
+        <input type="text" id="p-version" placeholder="1.0">
+      </div>
+      <div class="full">
+        <label for="p-desc">Description</label>
+        <textarea id="p-desc" placeholder="One or two sentences about what it does."></textarea>
+      </div>
+      <div class="full">
+        <label for="p-features">Features — one per line</label>
+        <textarea id="p-features" placeholder="Per-pass grading&#10;Auto-detects view layers"></textarea>
+      </div>
+      <div class="full">
+        <label for="p-compat">Compatibility</label>
+        <input type="text" id="p-compat" placeholder="Nuke 13+">
+      </div>
+      <div class="full">
+        <label for="p-install">menu.py lines (shown with a copy button)</label>
+        <textarea id="p-install" placeholder="import MyGizmo&#10;nuke.menu('Nodes').addCommand('TRELIAZORI/My Gizmo', 'MyGizmo.create()')"></textarea>
+      </div>
+      <div class="full">
+        <label>File</label>
+        <div class="drop" id="drop">
+          <input type="file" id="p-file" accept=".zip,.gizmo,.nk,.py">
+          <span id="drop-text">Drop a <strong>.zip</strong>, <strong>.gizmo</strong>, <strong>.nk</strong> or <strong>.py</strong> here, or click to choose</span>
+        </div>
+      </div>
+      <div class="full">
+        <label class="check"><input type="checkbox" id="del-old" checked> When replacing a plugin, delete its previous file from the repo</label>
+      </div>
+    </div>
+    <div class="row">
+      <button class="primary" id="upload" disabled>Publish</button>
+      <button id="clear">Clear form</button>
+    </div>
+    <div class="status" id="up-status"></div>
+  </div>
+
+</div>
+
+<script>
+(function(){
+  var API = 'https://api.github.com';
+  var LIST_PATH = 'plugins/plugins.js';
+  var STORE = 'treliazori-admin';
+
+  var $ = function(id){ return document.getElementById(id); };
+  var plugins = [];
+  var connected = false;
+  var chosenFile = null;
+
+  // ---------- storage (wrapped: storage can be unavailable) ----------
+  function load(){
+    try{ return JSON.parse(localStorage.getItem(STORE) || '{}'); }catch(e){ return {}; }
+  }
+  function save(obj){
+    try{ localStorage.setItem(STORE, JSON.stringify(obj)); }catch(e){}
+  }
+  function sessionToken(v){
+    try{
+      if(v === undefined) return sessionStorage.getItem(STORE + '-token') || '';
+      if(v) sessionStorage.setItem(STORE + '-token', v); else sessionStorage.removeItem(STORE + '-token');
+    }catch(e){ return ''; }
+  }
+
+  var saved = load();
+  $('owner').value = saved.owner || '';
+  $('repo').value = saved.repo || '';
+  $('branch').value = saved.branch || 'main';
+  $('token').value = saved.token || sessionToken() || '';
+  $('remember').checked = !!saved.token;
+
+  function cfg(){
+    return {
+      owner: $('owner').value.trim(),
+      repo: $('repo').value.trim(),
+      branch: $('branch').value.trim() || 'main',
+      token: $('token').value.trim()
+    };
+  }
+
+  // ---------- status ----------
+  function log(el, msg, cls){
+    var line = document.createElement('div');
+    if(cls) line.className = cls;
+    line.textContent = msg;
+    $(el).appendChild(line);
+  }
+  function clearLog(el){ $(el).innerHTML = ''; }
+
+  // ---------- GitHub API ----------
+  function encPath(p){ return p.split('/').map(encodeURIComponent).join('/'); }
+
+  function api(method, path, body){
+    var c = cfg();
+    var url = API + '/repos/' + encodeURIComponent(c.owner) + '/' + encodeURIComponent(c.repo) + path;
+    var opts = {
+      method: method,
+      headers: {
+        'Authorization': 'Bearer ' + c.token,
+        'Accept': 'application/vnd.github+json',
+        'X-GitHub-Api-Version': '2022-11-28'
+      }
+    };
+    if(body){
+      opts.headers['Content-Type'] = 'application/json';
+      opts.body = JSON.stringify(body);
+    }
+    return fetch(url, opts).then(function(r){
+      if(r.status === 404) return null;
+      return r.json().catch(function(){ return {}; }).then(function(j){
+        if(!r.ok){
+          var m = (j && j.message) || ('HTTP ' + r.status);
+          if(r.status === 401) m = 'Token rejected (401). Check the token or create a new one.';
+          if(r.status === 403) m = 'Not allowed (403): ' + m + '. Make sure the token has Contents: Read and write on this repo.';
+          if(r.status === 409) m = 'Conflict (409): the file changed on GitHub. Try again.';
+          if(r.status === 422) m = 'GitHub refused the file (422): ' + m;
+          throw new Error(m);
+        }
+        return j;
+      });
+    });
+  }
+
+  function getFile(path){
+    var c = cfg();
+    return api('GET', '/contents/' + encPath(path) + '?ref=' + encodeURIComponent(c.branch));
+  }
+
+  function putFile(path, base64, message, sha){
+    var body = { message: message, content: base64, branch: cfg().branch };
+    if(sha) body.sha = sha;
+    return api('PUT', '/contents/' + encPath(path), body);
+  }
+
+  function deleteFile(path, sha, message){
+    return api('DELETE', '/contents/' + encPath(path), { message: message, sha: sha, branch: cfg().branch });
+  }
+
+  // ---------- encoding ----------
+  function textToB64(str){
+    var bytes = new TextEncoder().encode(str);
+    var bin = '';
+    for(var i = 0; i < bytes.length; i += 0x8000){
+      bin += String.fromCharCode.apply(null, bytes.subarray(i, i + 0x8000));
+    }
+    return btoa(bin);
+  }
+  function b64ToText(b64){
+    var bin = atob((b64 || '').replace(/\s/g, ''));
+    var bytes = new Uint8Array(bin.length);
+    for(var i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    return new TextDecoder('utf-8').decode(bytes);
+  }
+  function fileToB64(file){
+    return new Promise(function(res, rej){
+      var fr = new FileReader();
+      fr.onload = function(){ res(String(fr.result).split(',')[1] || ''); };
+      fr.onerror = function(){ rej(new Error('Could not read the file.')); };
+      fr.readAsDataURL(file);
+    });
+  }
+
+  // ---------- plugins.js ----------
+  function parsePlugins(text){
+    var i = text.indexOf('window.TRELIAZORI_PLUGINS');
+    var j = text.indexOf('[', i);
+    var k = text.lastIndexOf(']');
+    if(i < 0 || j < 0 || k < j) throw new Error('plugins.js is not in the expected format.');
+    try{ return JSON.parse(text.slice(j, k + 1)); }
+    catch(e){ throw new Error('plugins.js is not valid JSON (was it edited by hand?): ' + e.message); }
+  }
+
+  function buildPlugins(list){
+    return '// ---------- NUKE PLUGINS LIST ----------\n' +
+      '// Managed by admin.html. Each entry becomes a card in the "Nuke Plugins"\n' +
+      '// section of index.html. If you edit by hand, keep it valid JSON\n' +
+      '// (double quotes around every key and string), newest first.\n\n' +
+      'window.TRELIAZORI_PLUGINS = ' + JSON.stringify(list, null, 2) + ';\n';
+  }
+
+  function fetchList(){
+    return getFile(LIST_PATH).then(function(f){
+      if(!f) return { sha: null, list: [] };
+      return { sha: f.sha, list: parsePlugins(b64ToText(f.content)) };
+    });
+  }
+
+  function saveList(list, sha, message){
+    return putFile(LIST_PATH, textToB64(buildPlugins(list)), message, sha);
+  }
+
+  // ---------- render list ----------
+  function renderList(){
+    var el = $('plist');
+    el.innerHTML = '';
+    if(!plugins.length){
+      el.innerHTML = '<span class="empty">No plugins published yet.</span>';
+      return;
+    }
+    plugins.forEach(function(p, idx){
+      var row = document.createElement('div');
+      row.className = 'pitem';
+
+      var info = document.createElement('div');
+      var n = document.createElement('div'); n.className = 'pname'; n.textContent = p.name + '  v' + p.version;
+      var m = document.createElement('div'); m.className = 'pmeta'; m.textContent = (p.file || '') + (p.date ? '  ·  ' + p.date : '');
+      info.appendChild(n); info.appendChild(m);
+
+      var actions = document.createElement('div'); actions.className = 'pactions';
+      var edit = document.createElement('button'); edit.className = 'small'; edit.textContent = 'Edit';
+      edit.addEventListener('click', function(){ fillForm(p); });
+      var del = document.createElement('button'); del.className = 'small danger'; del.textContent = 'Remove';
+      del.addEventListener('click', function(){ removePlugin(p); });
+      actions.appendChild(edit); actions.appendChild(del);
+
+      row.appendChild(info); row.appendChild(actions);
+      el.appendChild(row);
+    });
+  }
+
+  // ---------- connect ----------
+  function connect(){
+    var c = cfg();
+    clearLog('conn-status');
+    if(!c.owner || !c.repo || !c.token){
+      log('conn-status', 'Fill in username, repository and token.', 'err');
+      return;
+    }
+    var s = { owner: c.owner, repo: c.repo, branch: c.branch };
+    if($('remember').checked){ s.token = c.token; sessionToken(''); }
+    else { sessionToken(c.token); }
+    save(s);
+
+    $('connect').disabled = true;
+    log('conn-status', 'Connecting…');
+    api('GET', '').then(function(repo){
+      if(!repo) throw new Error('Repository not found. Check the username and repository name, and that the token has access to it.');
+      return fetchList();
+    }).then(function(res){
+      plugins = res.list;
+      connected = true;
+      renderList();
+      updateUploadButton();
+      clearLog('conn-status');
+      log('conn-status', 'Connected to ' + c.owner + '/' + c.repo + ' (' + c.branch + '). ' + plugins.length + ' plugin(s) found.', 'ok');
+    }).catch(function(e){
+      log('conn-status', e.message, 'err');
+    }).then(function(){ $('connect').disabled = false; });
+  }
+
+  $('connect').addEventListener('click', connect);
+  $('forget').addEventListener('click', function(){
+    $('token').value = '';
+    $('remember').checked = false;
+    var s = load(); delete s.token; save(s);
+    sessionToken('');
+    connected = false;
+    updateUploadButton();
+    clearLog('conn-status');
+    log('conn-status', 'Token removed from this browser.', 'ok');
+  });
+
+  // ---------- form ----------
+  function fillForm(p){
+    $('p-name').value = p.name || '';
+    $('p-version').value = p.version || '';
+    $('p-desc').value = p.description || '';
+    $('p-features').value = (p.features || []).join('\n');
+    $('p-compat').value = p.compatibility || '';
+    $('p-install').value = p.install || '';
+    setFile(null);
+    $('form-title').textContent = 'Edit: ' + p.name;
+    $('drop-text').innerHTML = 'Keeping <strong>' + escapeHtml((p.file || '').split('/').pop()) + '</strong> — drop a new file to replace it';
+    updateUploadButton();
+    $('p-name').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  }
+
+  function clearForm(){
+    ['p-name','p-version','p-desc','p-features','p-compat','p-install'].forEach(function(id){ $(id).value = ''; });
+    setFile(null);
+    $('form-title').textContent = 'Upload a plugin';
+    $('drop-text').innerHTML = 'Drop a <strong>.zip</strong>, <strong>.gizmo</strong>, <strong>.nk</strong> or <strong>.py</strong> here, or click to choose';
+    clearLog('up-status');
+    updateUploadButton();
+  }
+  $('clear').addEventListener('click', clearForm);
+
+  function escapeHtml(t){ var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+
+  function setFile(f){
+    chosenFile = f;
+    if(!f) $('p-file').value = '';
+    if(f) $('drop-text').innerHTML = '<strong>' + escapeHtml(f.name) + '</strong> — ' + (f.size / 1024 / 1024).toFixed(2) + ' MB';
+    updateUploadButton();
+  }
+
+  var drop = $('drop');
+  drop.addEventListener('click', function(){ $('p-file').click(); });
+  $('p-file').addEventListener('change', function(){ setFile(this.files[0] || null); });
+  drop.addEventListener('dragover', function(e){ e.preventDefault(); drop.classList.add('over'); });
+  drop.addEventListener('dragleave', function(){ drop.classList.remove('over'); });
+  drop.addEventListener('drop', function(e){
+    e.preventDefault(); drop.classList.remove('over');
+    if(e.dataTransfer.files[0]) setFile(e.dataTransfer.files[0]);
+  });
+
+  ['p-name','p-version'].forEach(function(id){ $(id).addEventListener('input', updateUploadButton); });
+
+  function findByName(name){
+    var n = name.trim().toLowerCase();
+    for(var i = 0; i < plugins.length; i++){
+      if((plugins[i].name || '').trim().toLowerCase() === n) return plugins[i];
+    }
+    return null;
+  }
+
+  function updateUploadButton(){
+    var name = $('p-name').value.trim(), ver = $('p-version').value.trim();
+    var ok = connected && name && ver && (chosenFile || findByName(name));
+    $('upload').disabled = !ok;
+  }
+
+  function safeFileName(name, version, original){
+    var ext = (original.match(/\.[A-Za-z0-9]+$/) || ['.zip'])[0].toLowerCase();
+    var base = name.trim().replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '');
+    var ver = version.trim().replace(/[^A-Za-z0-9.]+/g, '');
+    return base + '_v' + ver + ext;
+  }
+
+  // ---------- publish ----------
+  $('upload').addEventListener('click', function(){
+    var name = $('p-name').value.trim();
+    var version = $('p-version').value.trim();
+    var existing = findByName(name);
+    if(!chosenFile && !existing) return;
+
+    var entry = {
+      name: name,
+      version: version,
+      date: new Date().toISOString().slice(0, 10),
+      file: existing ? existing.file : '',
+      description: $('p-desc').value.trim(),
+      features: $('p-features').value.split('\n').map(function(s){ return s.trim(); }).filter(Boolean),
+      compatibility: $('p-compat').value.trim(),
+      install: $('p-install').value.replace(/\s+$/, '')
+    };
+
+    var btn = $('upload');
+    btn.disabled = true;
+    clearLog('up-status');
+
+    var oldFile = existing ? existing.file : null;
+    var step = Promise.resolve();
+
+    if(chosenFile){
+      if(chosenFile.size > 95 * 1024 * 1024){
+        log('up-status', 'File is over 95 MB. GitHub can\'t store files that large through this page.', 'err');
+        btn.disabled = false;
+        return;
+      }
+      var path = 'plugins/' + safeFileName(name, version, chosenFile.name);
+      entry.file = path;
+      step = step.then(function(){
+        log('up-status', 'Reading ' + chosenFile.name + '…');
+        return fileToB64(chosenFile);
+      }).then(function(b64){
+        log('up-status', 'Uploading to ' + path + '…');
+        return getFile(path).then(function(f){
+          return putFile(path, b64, 'Upload ' + name + ' v' + version, f ? f.sha : null);
+        });
+      }).then(function(){ log('up-status', 'File uploaded.', 'ok'); });
+    }
+
+    step.then(function(){
+      log('up-status', 'Updating the plugin list…');
+      return fetchList();
+    }).then(function(res){
+      var list = res.list.filter(function(p){
+        return (p.name || '').trim().toLowerCase() !== name.toLowerCase();
+      });
+      list.unshift(entry);
+      return saveList(list, res.sha, (existing ? 'Update ' : 'Add ') + name + ' v' + version).then(function(){ return list; });
+    }).then(function(list){
+      plugins = list;
+      renderList();
+      log('up-status', 'Plugin list updated.', 'ok');
+      if(oldFile && oldFile !== entry.file && $('del-old').checked){
+        log('up-status', 'Deleting previous file ' + oldFile + '…');
+        return getFile(oldFile).then(function(f){
+          if(f) return deleteFile(oldFile, f.sha, 'Remove old file for ' + name);
+        }).then(function(){ log('up-status', 'Previous file deleted.', 'ok'); });
+      }
+    }).then(function(){
+      log('up-status', 'Done. The site will show it in about a minute.', 'ok');
+      setFile(null);
+      $('form-title').textContent = 'Edit: ' + name;
+      $('drop-text').innerHTML = 'Keeping <strong>' + escapeHtml(entry.file.split('/').pop()) + '</strong> — drop a new file to replace it';
+    }).catch(function(e){
+      log('up-status', e.message, 'err');
+    }).then(function(){ updateUploadButton(); });
+  });
+
+  // ---------- remove ----------
+  function removePlugin(p){
+    if(!confirm('Remove "' + p.name + '" from the site and delete its file from the repo?')) return;
+    clearLog('up-status');
+    log('up-status', 'Removing ' + p.name + '…');
+    fetchList().then(function(res){
+      var list = res.list.filter(function(x){ return (x.name || '') !== p.name; });
+      return saveList(list, res.sha, 'Remove ' + p.name).then(function(){ return list; });
+    }).then(function(list){
+      plugins = list;
+      renderList();
+      if(!p.file) return;
+      return getFile(p.file).then(function(f){
+        if(f) return deleteFile(p.file, f.sha, 'Delete file for ' + p.name);
+      });
+    }).then(function(){
+      log('up-status', p.name + ' removed.', 'ok');
+    }).catch(function(e){
+      log('up-status', e.message, 'err');
+    });
+  }
+
+  // auto-connect if everything is already filled in
+  var c0 = cfg();
+  if(c0.owner && c0.repo && c0.token) connect();
+})();
+</script>
+</body>
+</html>
