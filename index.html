@@ -3,110 +3,118 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Treliazori</title>
+<title>Alexander Chikvaidze — Cinematography &amp; VFX</title>
+<meta name="description" content="Alexander Chikvaidze (TRELIAZORI) is a cinematographer and VFX artist in New York.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@300;400;500&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 
   :root{
     --bg:#121110;
     --surface:#1c1a16;
-    --surface-line:#2b2820;
+    --surface-2:#24211c;
     --ink:#efece3;
     --muted:#8b8577;
     --line:#2e2b23;
     --accent:#b8543b;
+    --accent-hi:#cf6347;
+    /* Fonts: change these three lines to try other Google Fonts
+       (also update the <link> in the <head>). */
     --font-display:'Fraunces', serif;
     --font-body:'Inter', sans-serif;
     --font-mono:'IBM Plex Mono', monospace;
+    --gutter:clamp(18px, 4vw, 64px);
+    --max:1600px;
+    --nav-h:64px;
   }
 
   *{margin:0;padding:0;box-sizing:border-box;}
-
-  html{scroll-behavior:smooth;}
-
+  html{scroll-behavior:smooth;scroll-padding-top:var(--nav-h);}
   body{
     background:var(--bg);
     color:var(--ink);
     font-family:var(--font-body);
-    font-weight:400;
+    font-size:16px;
+    line-height:1.6;
     -webkit-font-smoothing:antialiased;
     overflow-x:hidden;
   }
-
   a{color:inherit;text-decoration:none;}
+  img,video{display:block;}
+  button{font:inherit;color:inherit;}
+  :focus-visible{outline:2px solid var(--accent-hi);outline-offset:3px;}
 
-  .wrap{
-    max-width:1680px;
-    margin:0 auto;
-    padding:0 4vw;
-  }
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gutter);}
 
-  /* ---------- NAV ---------- */
-
-  nav{
+  /* ---------- NAV (solid, always readable) ---------- */
+  .nav{
     position:fixed;
     top:0;left:0;right:0;
     z-index:100;
+    height:var(--nav-h);
+    background-color:transparent;
+    border-bottom:1px solid transparent;
+    transition:background-color .3s ease, border-color .3s ease;
+  }
+  .nav::before{
+    content:'';
+    position:absolute;
+    left:0;right:0;top:0;
+    height:150px;
+    background:linear-gradient(180deg, rgba(18,17,16,.7) 0%, rgba(18,17,16,.35) 45%, rgba(18,17,16,0) 100%);
+    pointer-events:none;
+    z-index:-1;
+    transition:opacity .3s ease;
+  }
+  .nav.solid::before{opacity:0;}
+  .nav:not(.solid) .nav-links a{color:#d6d1c3;}
+  .nav:not(.solid) .nav-links a:hover{color:#fff;}
+  .nav.solid{
+    background-color:rgba(18,17,16,.94);
+    border-bottom-color:var(--line);
+    -webkit-backdrop-filter:blur(10px);
+    backdrop-filter:blur(10px);
+  }
+  .nav .wrap{
+    height:100%;
     display:flex;
     align-items:center;
     justify-content:space-between;
-    padding:28px 4vw;
-    mix-blend-mode:difference;
-    color:#fff;
-    transition:padding .4s ease;
+    gap:24px;
   }
-
-  nav.scrolled{padding:16px 4vw;}
-
   .nav-mark{
     font-family:var(--font-mono);
     font-size:13px;
-    letter-spacing:.14em;
+    letter-spacing:.08em;
+    white-space:nowrap;
   }
-
   .nav-links{
     display:flex;
-    gap:36px;
+    gap:32px;
     font-family:var(--font-mono);
-    font-size:12px;
-    letter-spacing:.1em;
+    font-size:12.5px;
+    letter-spacing:.06em;
   }
-
-  .nav-links a{
-    opacity:.72;
-    transition:opacity .25s ease;
-  }
-  .nav-links a:hover{opacity:1;}
-
-  @media(max-width:640px){
-    .nav-links{gap:20px;}
-  }
-  @media(max-width:600px){
+  .nav-links a{color:var(--muted);transition:color .2s ease;}
+  .nav-links a:hover, .nav-links a.current{color:var(--ink);}
+  @media(max-width:720px){
     .nav-mark{display:none;}
-    .nav-links{width:100%;justify-content:space-between;gap:10px;font-size:11px;}
+    .nav .wrap{justify-content:space-between;}
+    .nav-links{width:100%;justify-content:space-between;gap:8px;font-size:12px;}
   }
 
   /* ---------- HERO ---------- */
-
-  header.hero{
+  .hero{
+    position:relative;
     min-height:100vh;
+    min-height:100svh;
     display:flex;
     flex-direction:column;
     justify-content:flex-end;
-    padding:0 4vw 8vh;
-    position:relative;
     overflow:hidden;
   }
-
-  .hero-bg{
-    position:absolute;
-    inset:0;
-    z-index:0;
-    background:var(--bg);
-  }
-
+  .hero-bg{position:absolute;inset:0;background:var(--bg);}
   .hero-bg img{
     position:absolute;
     inset:0;
@@ -114,1117 +122,884 @@
     height:100%;
     object-fit:cover;
     opacity:0;
-    transform:scale(1.08);
+    transform:scale(1.06);
     transition:opacity 1.8s ease, transform 9s ease;
-    will-change:opacity, transform;
   }
-
-  .hero-bg img.active{
-    opacity:1;
-    transform:scale(1);
-  }
-
+  .hero-bg img.on{opacity:1;transform:scale(1);}
   .hero-bg::after{
     content:'';
     position:absolute;
     inset:0;
-    background:linear-gradient(180deg, rgba(18,17,16,.25) 0%, rgba(18,17,16,.5) 55%, var(--bg) 96%);
+    background:linear-gradient(180deg, rgba(18,17,16,.35) 0%, rgba(18,17,16,.15) 35%, rgba(18,17,16,.55) 70%, var(--bg) 100%);
   }
-
-  header.hero > *:not(.hero-bg){
-    position:relative;
-    z-index:1;
-  }
-
-  .hero-eyebrow{
-    font-family:var(--font-mono);
-    font-size:12px;
-    letter-spacing:.16em;
-    color:var(--muted);
-    margin-bottom:28px;
-    text-transform:uppercase;
-  }
-
-  h1.hero-title{
+  .hero-content{position:relative;z-index:1;width:100%;padding-bottom:clamp(40px, 8vh, 90px);}
+  .hero-title{
     font-family:var(--font-display);
     font-weight:300;
-    font-size:clamp(48px,9vw,132px);
-    line-height:.96;
+    font-size:clamp(46px, 9vw, 136px);
+    line-height:.95;
     letter-spacing:-.02em;
   }
-
-  h1.hero-title em{
-    font-style:italic;
-    font-weight:400;
-    color:var(--accent);
-  }
-
+  .hero-title em{font-style:italic;font-weight:400;color:var(--accent);}
   .hero-foot{
     display:flex;
     justify-content:space-between;
-    align-items:flex-end;
-    margin-top:48px;
-    padding-top:24px;
-    border-top:1px solid var(--line);
-    font-family:var(--font-mono);
-    font-size:12px;
-    color:var(--muted);
+    align-items:baseline;
+    gap:16px;
+    flex-wrap:wrap;
+    margin-top:clamp(28px, 4vw, 48px);
+    padding-top:20px;
+    border-top:1px solid rgba(239,236,227,.18);
+    font-size:15px;
+    color:#c9c4b6;
   }
+  .hero-foot a{color:var(--ink);border-bottom:1px solid var(--accent);}
+  .hero-foot a:hover{color:var(--accent-hi);}
 
-  .hero-foot span{display:block;}
-
-  .scroll-cue{
-    position:absolute;
-    right:4vw;
-    bottom:8vh;
-    writing-mode:vertical-rl;
-    font-family:var(--font-mono);
-    font-size:11px;
-    letter-spacing:.14em;
-    color:var(--muted);
-    display:flex;
-    align-items:center;
-    gap:10px;
-  }
-
-  .scroll-cue::after{
-    content:'';
-    width:1px;
-    height:44px;
-    background:var(--muted);
-    display:block;
-  }
-
-  @media(max-width:640px){
-    .scroll-cue{display:none;}
-    .hero-foot{flex-direction:column;align-items:flex-start;gap:8px;}
-  }
-
-  /* ---------- SECTION HEADERS ---------- */
-
-  section{
-    padding:14vh 0;
+  /* ---------- SECTIONS ---------- */
+  .section{
+    padding:clamp(64px, 10vw, 140px) 0;
     border-top:1px solid var(--line);
   }
-
   .section-head{
     display:flex;
     justify-content:space-between;
     align-items:flex-end;
-    margin-bottom:8vh;
     gap:24px;
+    flex-wrap:wrap;
+    margin-bottom:clamp(32px, 5vw, 64px);
   }
-
-  .section-eyebrow{
-    font-family:var(--font-mono);
-    font-size:12px;
-    letter-spacing:.14em;
-    color:var(--accent);
-    text-transform:uppercase;
-    margin-bottom:14px;
-    display:block;
-  }
-
   .section-title{
     font-family:var(--font-display);
     font-weight:300;
-    font-size:clamp(30px,4.4vw,56px);
+    font-size:clamp(32px, 4.4vw, 58px);
+    line-height:1.05;
     letter-spacing:-.01em;
   }
-
   .section-note{
-    font-family:var(--font-mono);
-    font-size:12px;
+    font-size:14.5px;
     color:var(--muted);
-    max-width:280px;
-    text-align:right;
-    line-height:1.6;
+    max-width:40ch;
   }
 
-  @media(max-width:760px){
-    .section-head{flex-direction:column;align-items:flex-start;}
-    .section-note{text-align:left;max-width:100%;}
-  }
-
-  /* ---------- STILLS / CLIPS GRID ---------- */
-
+  /* ---------- FRAMES (stills + clips) ---------- */
   .grid{
     display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:52px 40px;
+    grid-template-columns:repeat(3, minmax(0, 1fr));
+    gap:clamp(32px, 4vw, 56px) clamp(18px, 2.4vw, 36px);
   }
+  .grid.two{grid-template-columns:repeat(2, minmax(0, 1fr));}
+  @media(max-width:1050px){ .grid{grid-template-columns:repeat(2, minmax(0, 1fr));} }
+  @media(max-width:640px){ .grid, .grid.two{grid-template-columns:minmax(0, 1fr);} }
 
-  @media(max-width:1100px){
-    .grid{grid-template-columns:repeat(2,1fr);}
+  .frame{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:none;
+    border:0;
+    padding:0;
+    cursor:zoom-in;
   }
-  @media(max-width:640px){
-    .grid{grid-template-columns:1fr; gap:32px;}
-  }
-
-  .tile{
+  .frame-media{
     position:relative;
-    background:var(--surface);
     aspect-ratio:17/9;
-    overflow:hidden;
+    background:var(--surface);
     border:1px solid var(--line);
-    cursor:pointer;
+    overflow:hidden;
   }
+  .frame-media img,
+  .frame-media video{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    transition:transform .6s cubic-bezier(.22,1,.36,1);
+  }
+  .frame:hover .frame-media video{transform:scale(1.025);}
 
-  .tile-frame{
+  .frame-play{
     position:absolute;
-    inset:0;
-    display:flex;
+    left:14px;
+    bottom:14px;
+    display:inline-flex;
     align-items:center;
-    justify-content:center;
-    background:
-      repeating-linear-gradient(135deg,var(--surface-line) 0 1px,transparent 1px 26px);
-  }
-
-  .tile-index{
+    gap:8px;
+    padding:7px 12px 7px 10px;
+    background:rgba(18,17,16,.82);
+    border:1px solid var(--line);
     font-family:var(--font-mono);
-    font-size:11px;
-    color:var(--muted);
-    letter-spacing:.08em;
+    font-size:11.5px;
+    letter-spacing:.06em;
+    transition:opacity .25s ease;
   }
+  .frame-play svg{width:11px;height:11px;fill:currentColor;}
+  .frame:hover .frame-play{opacity:0;}
 
-  .tile-info{
-    position:absolute;
-    left:0;right:0;bottom:0;
-    padding:20px;
-    background:linear-gradient(180deg,transparent,rgba(21,20,15,.94) 70%);
-    color:#f5f3ee;
-    transform:translateY(calc(100% - 54px));
-    transition:transform .45s cubic-bezier(.22,1,.36,1);
-  }
-
-  .tile:hover .tile-info,
-  .tile:focus-within .tile-info{
-    transform:translateY(0);
-  }
-
-  .tile-title{
+  .caption{margin-top:14px;}
+  .caption-title{
     font-family:var(--font-display);
     font-style:italic;
-    font-weight:400;
     font-size:19px;
-    margin-bottom:2px;
+    line-height:1.3;
   }
-
-  .tile-sub{
+  .caption-gear{
+    margin-top:3px;
     font-family:var(--font-mono);
-    font-size:10.5px;
-    letter-spacing:.06em;
-    color:#c9c4b6;
-    margin-bottom:14px;
-    text-transform:uppercase;
+    font-size:11.5px;
+    line-height:1.7;
+    color:var(--muted);
   }
 
-  .tile-meta{
+
+  /* Stills: title sits on the frame, specs slide up on hover.
+     On touch screens (no hover) the info simply shows under the frame. */
+  .tile-info{margin-top:14px;}
+  @media(hover:none){
+    #stills .frame-media{overflow:visible;aspect-ratio:auto;border:0;background:none;}
+    #stills .frame-media img{aspect-ratio:17/9;border:1px solid var(--line);}
+  }
+  .tile-gear{
+    margin-top:3px;
     font-family:var(--font-mono);
-    font-size:11px;
-    line-height:1.9;
-    color:#e4e0d4;
-    border-top:1px solid rgba(245,243,238,.18);
-    padding-top:10px;
+    font-size:11.5px;
+    line-height:1.7;
+    color:var(--muted);
+  }
+  .tile-gear div{display:flex;justify-content:space-between;gap:14px;}
+  .tile-gear span:first-child{color:#938f7f;}
+
+  @media(hover:hover){
+    .tile-info{
+      position:absolute;
+      left:0;right:0;bottom:0;
+      margin:0;
+      padding:18px 20px;
+      background:linear-gradient(180deg, rgba(21,20,15,0) 0%, rgba(21,20,15,.92) 62%);
+      transform:translateY(calc(100% - 54px));
+      transition:transform .45s cubic-bezier(.22,1,.36,1);
+    }
+    .frame:hover .tile-info,
+    .frame:focus-visible .tile-info{transform:translateY(0);}
+    .tile-gear{
+      margin-top:10px;
+      padding-top:10px;
+      border-top:1px solid rgba(245,243,238,.18);
+      color:#e4e0d4;
+      opacity:0;
+      transition:opacity .3s ease;
+    }
+    .frame:hover .tile-gear,
+    .frame:focus-visible .tile-gear{opacity:1;}
   }
 
-  .tile-meta div{
-    display:flex;
-    justify-content:space-between;
-    gap:12px;
-  }
-  .tile-meta span:first-child{color:#938f7f;}
-
-  .tile-play{
-    position:absolute;
-    top:50%;left:50%;
-    transform:translate(-50%,-50%);
-    width:52px;height:52px;
-    border:1px solid var(--muted);
-    border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    transition:opacity .3s ease;
-  }
-  .tile:hover .tile-play{opacity:0;}
-  .tile-play svg{width:14px;height:14px;fill:var(--ink);}
-
-  /* ---------- VFX SLIDER ---------- */
-
-  .vfx-list{
-    display:flex;
-    flex-direction:column;
-    gap:80px;
-  }
-
-  .vfx-item{
+  /* ---------- VFX ---------- */
+  .shots{display:flex;flex-direction:column;gap:clamp(64px, 8vw, 120px);}
+  .shot{
     display:grid;
-    grid-template-columns:1fr 1.4fr;
-    gap:48px;
+    grid-template-columns:minmax(0, 1fr) minmax(0, 1.6fr);
+    gap:clamp(28px, 4vw, 64px);
     align-items:center;
   }
-
-  .vfx-item:nth-child(even){
-    grid-template-columns:1.4fr 1fr;
-  }
-  .vfx-item:nth-child(even) .vfx-copy{order:2;}
-  .vfx-item:nth-child(even) .vfx-slider{order:1;}
-
-  @media(max-width:820px){
-    .vfx-item,
-    .vfx-item:nth-child(even){grid-template-columns:1fr;}
-    .vfx-item:nth-child(even) .vfx-copy{order:1;}
-    .vfx-item:nth-child(even) .vfx-slider{order:2;}
+  .shot:nth-child(even){grid-template-columns:minmax(0, 1.6fr) minmax(0, 1fr);}
+  .shot:nth-child(even) .shot-copy{order:2;}
+  @media(max-width:860px){
+    .shot, .shot:nth-child(even){grid-template-columns:minmax(0, 1fr);}
+    .shot:nth-child(even) .shot-copy{order:0;}
   }
 
-  .vfx-copy .tile-index{display:block;margin-bottom:18px;}
-
-  .vfx-title{
+  .shot-title{
     font-family:var(--font-display);
     font-weight:300;
     font-style:italic;
-    font-size:clamp(26px,3vw,36px);
-    margin-bottom:16px;
+    font-size:clamp(26px, 3vw, 38px);
+    line-height:1.15;
+    margin-bottom:12px;
   }
-
-  .vfx-desc{
-    font-size:14.5px;
-    line-height:1.75;
-    color:var(--muted);
-    margin-bottom:22px;
-    max-width:38ch;
-  }
-
-  .vfx-meta{
+  .shot-what{color:var(--muted);font-size:15px;margin-bottom:22px;max-width:40ch;}
+  .specs{
+    display:grid;
+    grid-template-columns:auto 1fr;
+    gap:6px 18px;
     font-family:var(--font-mono);
-    font-size:11px;
-    color:var(--muted);
-    display:flex;
-    flex-direction:column;
-    gap:6px;
+    font-size:12px;
     border-left:1px solid var(--line);
-    padding-left:14px;
+    padding-left:16px;
   }
-  .vfx-meta span{color:var(--ink);}
+  .specs dt{color:var(--muted);}
 
-  .vfx-slider{
+  .compare{
     position:relative;
-    aspect-ratio:16/10;
+    aspect-ratio:16/9;
     overflow:hidden;
-    user-select:none;
     border:1px solid var(--line);
+    background:var(--surface);
+    user-select:none;
+    -webkit-user-select:none;
+    touch-action:pan-y;
   }
-
-  .vfx-pane{
-    position:absolute;
-    inset:0;
-    display:flex;
-    align-items:flex-end;
-    padding:16px;
-  }
-
-  .vfx-before{
-    background:repeating-linear-gradient(135deg,#2f2c23 0 1px,var(--surface) 1px 24px);
-  }
-
-  .vfx-after{
-    background:repeating-linear-gradient(135deg,#3a3527 0 1px,#282318 1px 24px);
-    clip-path:inset(0 0 0 50%);
-  }
-
-  .vfx-tag{
-    font-family:var(--font-mono);
-    font-size:10.5px;
-    letter-spacing:.1em;
-    color:var(--muted);
-    text-transform:uppercase;
-  }
-
-  .vfx-handle-track{
-    position:absolute;
-    top:0;bottom:0;
-    left:50%;
-    width:0;
-  }
-
-  .vfx-handle-line{
-    position:absolute;
-    top:0;bottom:0;left:0;
-    width:1px;
-    background:var(--ink);
-  }
-
-  .vfx-handle{
-    position:absolute;
-    top:50%;left:0;
-    transform:translate(-50%,-50%);
-    width:38px;height:38px;
-    border-radius:50%;
-    background:var(--bg);
-    border:1px solid var(--ink);
-    display:flex;align-items:center;justify-content:center;
-    cursor:ew-resize;
-  }
-
-  .vfx-handle svg{width:14px;height:14px;}
-
-  .vfx-range{
+  .compare img{
     position:absolute;
     inset:0;
     width:100%;
     height:100%;
+    object-fit:cover;
+    pointer-events:none;
+  }
+  .compare .after{clip-path:inset(0 0 0 50%);}
+  .compare-tag{
+    position:absolute;
+    top:14px;
+    padding:5px 10px;
+    background:rgba(18,17,16,.82);
+    border:1px solid var(--line);
+    font-family:var(--font-mono);
+    font-size:11px;
+    letter-spacing:.06em;
+    pointer-events:none;
+  }
+  .compare-tag.l{left:14px;}
+  .compare-tag.r{right:14px;}
+  .compare-line{
+    position:absolute;
+    top:0;bottom:0;
+    left:50%;
+    width:1px;
+    background:var(--ink);
+    pointer-events:none;
+  }
+  .compare-knob{
+    position:absolute;
+    top:50%;
+    left:50%;
+    width:42px;height:42px;
+    margin:-21px 0 0 -21px;
+    border-radius:50%;
+    background:var(--bg);
+    border:1px solid var(--ink);
+    display:flex;align-items:center;justify-content:center;
+    pointer-events:none;
+  }
+  .compare-knob svg{width:16px;height:16px;}
+  .compare input{
+    position:absolute;
+    inset:0;
+    width:100%;
+    height:100%;
+    margin:0;
     opacity:0;
     cursor:ew-resize;
-    -webkit-appearance:none;
-    appearance:none;
   }
+  .compare:has(input:focus-visible) .compare-knob{outline:2px solid var(--accent-hi);outline-offset:3px;}
 
-  /* ---------- NUKE PLUGINS ---------- */
-
-  .plugin-list{
-    display:flex;
-    flex-direction:column;
-    gap:40px;
-  }
-
-  .plugin-card{
+  /* ---------- PLUGINS ---------- */
+  .plugin{
     display:grid;
-    grid-template-columns:1.1fr 1fr;
-    gap:48px;
-    padding:44px;
+    grid-template-columns:minmax(0, 1.1fr) minmax(0, 1fr);
+    gap:clamp(28px, 4vw, 56px);
+    padding:clamp(24px, 3.4vw, 48px);
     background:var(--surface);
     border:1px solid var(--line);
   }
+  .plugin + .plugin{margin-top:28px;}
+  @media(max-width:900px){ .plugin{grid-template-columns:minmax(0, 1fr);} }
 
-  .plugin-card > *{min-width:0;}
-
-  @media(max-width:900px){
-    .plugin-card{grid-template-columns:1fr;gap:32px;padding:28px;}
-  }
-  @media(max-width:640px){
-    .plugin-card{padding:22px;}
-  }
-
-  .plugin-top{
-    display:flex;
-    align-items:baseline;
-    gap:14px;
-    flex-wrap:wrap;
-    margin-bottom:16px;
-  }
-
+  .plugin-top{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;margin-bottom:16px;}
   .plugin-name{
     font-family:var(--font-display);
     font-weight:300;
     font-style:italic;
-    font-size:clamp(26px,3vw,38px);
+    font-size:clamp(26px, 3vw, 38px);
+    line-height:1.15;
   }
-
   .plugin-version{
     font-family:var(--font-mono);
     font-size:11px;
-    letter-spacing:.1em;
-    color:var(--accent);
+    letter-spacing:.06em;
+    color:var(--accent-hi);
     border:1px solid var(--accent);
     padding:3px 8px;
   }
-
-  .plugin-desc{
-    font-size:14.5px;
-    line-height:1.75;
-    color:var(--muted);
-    margin-bottom:24px;
-    max-width:48ch;
-  }
-
+  .plugin-desc{font-size:15px;color:var(--muted);max-width:50ch;margin-bottom:22px;}
   .plugin-features{
     list-style:none;
     font-family:var(--font-mono);
     font-size:12px;
     line-height:2;
-    color:var(--ink);
     border-left:1px solid var(--line);
-    padding-left:14px;
-    margin-bottom:28px;
+    padding-left:16px;
+    margin-bottom:22px;
   }
+  .plugin-features li{padding-left:16px;text-indent:-16px;}
+  .plugin-features li::before{content:'— ';color:var(--accent);}
+  .plugin-compat{font-size:13.5px;color:var(--muted);}
 
-  .plugin-features li::before{
-    content:'— ';
-    color:var(--accent);
-  }
-
-  .plugin-compat{
-    font-family:var(--font-mono);
-    font-size:11px;
-    color:var(--muted);
-    letter-spacing:.06em;
-  }
-
-  .plugin-side{
-    display:flex;
-    flex-direction:column;
-    gap:20px;
-  }
-
-  .plugin-download{
+  .plugin-side{display:flex;flex-direction:column;gap:18px;align-items:flex-start;min-width:0;}
+  .btn{
     display:inline-flex;
     align-items:center;
-    justify-content:center;
     gap:10px;
-    padding:16px 26px;
+    padding:15px 24px;
     background:var(--accent);
     color:#fff;
     font-family:var(--font-mono);
-    font-size:12px;
-    letter-spacing:.12em;
-    text-transform:uppercase;
-    transition:background .25s ease;
-    align-self:flex-start;
+    font-size:12.5px;
+    letter-spacing:.08em;
+    border:0;
+    cursor:pointer;
+    transition:background .2s ease;
   }
-  .plugin-download:hover{background:#cf6347;}
-  .plugin-download svg{width:14px;height:14px;fill:currentColor;}
+  .btn:hover{background:var(--accent-hi);}
+  .btn svg{width:14px;height:14px;fill:currentColor;}
 
-  .plugin-install-label{
-    font-family:var(--font-mono);
-    font-size:11px;
-    letter-spacing:.1em;
-    color:var(--muted);
-    text-transform:uppercase;
-  }
-
-  .plugin-code{
+  .install{width:100%;min-width:0;}
+  .install h4{font-size:15px;font-weight:500;margin-bottom:6px;}
+  .install ol{padding-left:20px;font-size:14.5px;color:var(--muted);}
+  .install li{margin:4px 0;}
+  .install code{font-family:var(--font-mono);font-size:12px;color:var(--ink);}
+  .code{
     position:relative;
+    margin:10px 0;
     background:var(--bg);
     border:1px solid var(--line);
-    padding:18px 18px 18px;
-    font-family:var(--font-mono);
-    font-size:11.5px;
-    line-height:1.8;
-    color:var(--ink);
   }
-
-  .plugin-code-scroll{
-    white-space:pre;
+  .code pre{
+    margin:0;
+    padding:16px 80px 16px 16px;
     overflow-x:auto;
-    padding-right:60px;
+    font-family:var(--font-mono);
+    font-size:12px;
+    line-height:1.8;
   }
-
-  .plugin-copy{
+  .copy{
     position:absolute;
     top:8px;right:8px;
-    background:var(--surface);
+    padding:5px 10px;
+    background:var(--surface-2);
     border:1px solid var(--line);
     color:var(--muted);
     font-family:var(--font-mono);
-    font-size:10.5px;
-    letter-spacing:.08em;
-    padding:5px 9px;
+    font-size:11px;
     cursor:pointer;
   }
-  .plugin-copy:hover{color:var(--ink);border-color:var(--ink);}
-
-  .plugin-steps{
-    font-size:13.5px;
-    line-height:1.8;
-    color:var(--muted);
-    padding-left:18px;
-  }
-  .plugin-steps code{
-    font-family:var(--font-mono);
-    font-size:12px;
-    color:var(--ink);
-  }
+  .copy:hover{color:var(--ink);border-color:var(--ink);}
 
   /* ---------- FOOTER ---------- */
-
-  footer{
-    border-top:1px solid var(--line);
-    padding:14vh 0 6vh;
-  }
-
+  .footer{border-top:1px solid var(--line);padding:clamp(64px, 10vw, 140px) 0 40px;}
   .footer-title{
     font-family:var(--font-display);
     font-weight:300;
     font-style:italic;
-    font-size:clamp(32px,6vw,72px);
-    line-height:1.04;
-    max-width:14ch;
-    margin-bottom:6vh;
+    font-size:clamp(34px, 6vw, 80px);
+    line-height:1.05;
+    margin-bottom:24px;
   }
-
-  .footer-title a{border-bottom:1px solid var(--line);}
-  .footer-title a:hover{border-color:var(--accent);color:var(--accent);}
-
+  .footer-mail{
+    display:inline-block;
+    font-family:var(--font-display);
+    font-size:clamp(22px, 3.4vw, 44px);
+    border-bottom:1px solid var(--accent);
+    word-break:break-word;
+  }
+  .footer-mail:hover{color:var(--accent-hi);}
   .footer-grid{
     display:flex;
     justify-content:space-between;
     flex-wrap:wrap;
-    gap:24px;
+    gap:16px;
+    margin-top:clamp(56px, 8vw, 110px);
+    padding-top:22px;
+    border-top:1px solid var(--line);
     font-family:var(--font-mono);
     font-size:12px;
     color:var(--muted);
-    padding-top:24px;
-    border-top:1px solid var(--line);
   }
-
-  .footer-links{display:flex;gap:24px;}
-  .footer-links a:hover{color:var(--ink);}
-
-  /* ---------- REVEAL ---------- */
-
-  .reveal{
-    opacity:0;
-    transform:translateY(24px);
-    transition:opacity .8s ease, transform .8s ease;
-  }
-  .reveal.in{opacity:1;transform:translateY(0);}
-
-  @media(prefers-reduced-motion:reduce){
-    .reveal{opacity:1;transform:none;transition:none;}
-    html{scroll-behavior:auto;}
-  }
+  .footer-grid a:hover{color:var(--ink);}
 
   /* ---------- LIGHTBOX ---------- */
-
   .lightbox{
     position:fixed;
     inset:0;
     z-index:200;
-    background:rgba(8,7,5,.95);
+    background:rgba(8,7,5,.96);
     display:flex;
     align-items:center;
     justify-content:center;
-    padding:8vh 4vw;
+    padding:76px var(--gutter) var(--gutter);
     opacity:0;
-    pointer-events:none;
-    transition:opacity .3s ease;
+    visibility:hidden;
+    transition:opacity .25s ease, visibility 0s linear .25s;
   }
-
-  .lightbox.open{
-    opacity:1;
-    pointer-events:auto;
+  .lightbox.open{opacity:1;visibility:visible;transition:opacity .25s ease;}
+  .lightbox-media{max-width:100%;}
+  .lightbox-media img,
+  .lightbox-media video{max-width:100%;max-height:calc(100vh - 120px);width:auto;height:auto;margin:0 auto;}
+  .lightbox-cap{
+    margin-top:14px;
+    text-align:center;
+    font-family:var(--font-mono);
+    font-size:12px;
+    color:var(--muted);
   }
-
-  .lightbox-content img,
-  .lightbox-content video{
-    display:block;
-    max-width:100%;
-    max-height:84vh;
-    width:auto;
-    height:auto;
-  }
-
   .lightbox-close{
     position:absolute;
-    top:28px;
-    right:4vw;
-    width:42px;height:42px;
-    border-radius:50%;
-    border:1px solid var(--line);
+    top:16px;
+    right:var(--gutter);
+    padding:9px 14px;
     background:transparent;
-    color:var(--ink);
+    border:1px solid var(--line);
     font-family:var(--font-mono);
-    font-size:14px;
+    font-size:12px;
     cursor:pointer;
   }
+  .lightbox-close:hover{border-color:var(--ink);}
 
-  .lightbox-close:hover{
-    border-color:var(--ink);
+  @media(prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .hero-bg img{transition:opacity .01s;transform:none !important;}
+    .frame-media img, .frame-media video{transition:none;}
   }
-
 </style>
 </head>
 <body>
 
-<nav id="nav">
-  <div class="nav-mark">Alexander Chikvaidze — DP / VFX</div>
-  <div class="nav-links">
-    <a href="#stills">Stills</a>
-    <a href="#clips">Motion</a>
-    <a href="#vfx">VFX</a>
-    <a href="#plugins">Plugins</a>
-    <a href="#contact">Contact</a>
+<nav class="nav" id="nav" aria-label="Main">
+  <div class="wrap">
+    <a class="nav-mark" href="#top">Alexander Chikvaidze — DP / VFX</a>
+    <div class="nav-links">
+      <a href="#stills">Stills</a>
+      <a href="#clips">Motion</a>
+      <a href="#vfx">VFX</a>
+      <a href="#plugins">Plugins</a>
+      <a href="#contact">Contact</a>
+    </div>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="hero-bg" id="hero-bg"></div>
-  <h1 class="hero-title">Alexander Chikvaidze<br><em>TRELIAZORI</em></h1>
-  <div class="hero-foot">
-   
-    
+  <div class="wrap hero-content">
+    <h1 class="hero-title">Alexander Chikvaidze<br><em>TRELIAZORI</em></h1>
+    <div class="hero-foot">
+      <span>Cinematographer and VFX artist in New York</span>
+      <a href="#contact">Get in touch</a>
+    </div>
   </div>
- 
 </header>
 
-<section id="stills">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-eyebrow"></span>
+<main>
+
+  <!-- ---------- STILLS ---------- -->
+  <section class="section" id="stills">
+    <div class="wrap">
+      <div class="section-head">
         <h2 class="section-title">Stills</h2>
+        <p class="section-note">Frames from shorts and camera tests. Click a frame to see it larger.</p>
       </div>
-      
+
+      <div class="grid">
+        <button class="frame" type="button">
+          <div class="frame-media"><img src="images/scopes_1.1.2.png" alt="Frame from the NYFA Montage project" loading="lazy">
+            <div class="tile-info">
+              <div class="caption-title">NYFA “Montage” project</div>
+              <div class="tile-gear">
+                <div><span>Camera</span><span>RED Komodo 6K</span></div>
+                <div><span>Lens</span><span>Helios 44-2 58mm</span></div>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button class="frame" type="button">
+          <div class="frame-media"><img src="images/ikka.png" alt="Frame from Aegis of the Abyss" loading="lazy">
+            <div class="tile-info">
+              <div class="caption-title">Aegis of the Abyss</div>
+              <div class="tile-gear">
+                <div><span>Camera</span><span>Canon C100 Mk I</span></div>
+                <div><span>Lens</span><span>Canon EF-S 18-55mm</span></div>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button class="frame" type="button">
+          <div class="frame-media"><img src="images/plant.png" alt="Frame from Aegis of the Abyss" loading="lazy">
+            <div class="tile-info">
+              <div class="caption-title">Aegis of the Abyss</div>
+              <div class="tile-gear">
+                <div><span>Camera</span><span>Canon C100 Mk I</span></div>
+                <div><span>Lens</span><span>Helios 44-2 58mm</span></div>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button class="frame" type="button">
+          <div class="frame-media"><img src="images/origami.png" alt="Frame from Aegis of the Abyss" loading="lazy">
+            <div class="tile-info">
+              <div class="caption-title">Aegis of the Abyss</div>
+              <div class="tile-gear">
+                <div><span>Camera</span><span>Canon C100 Mk I</span></div>
+                <div><span>Lens</span><span>Canon EF-S 18-55mm</span></div>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button class="frame" type="button">
+          <div class="frame-media"><img src="images/Screenshot 2026-08-15 200217.png" alt="Frame from a RED Komodo test" loading="lazy">
+            <div class="tile-info">
+              <div class="caption-title">Komodo test</div>
+              <div class="tile-gear">
+                <div><span>Camera</span><span>RED Komodo 6K</span></div>
+                <div><span>Lens</span><span>Helios 44-2 58mm</span></div>
+              </div>
+            </div>
+          </div>
+        </button>
+
+        <button class="frame" type="button">
+          <div class="frame-media"><img src="images/Screenshot 2026-08-15 200244.png" alt="Frame from a RED Komodo test" loading="lazy">
+            <div class="tile-info">
+              <div class="caption-title">Komodo test</div>
+              <div class="tile-gear">
+                <div><span>Camera</span><span>RED Komodo 6K</span></div>
+                <div><span>Lens</span><span>Helios 44-2 58mm</span></div>
+              </div>
+            </div>
+          </div>
+        </button>
+      </div>
     </div>
+  </section>
 
-    <div class="grid reveal">
-
-      <div class="tile">
-        <div class="tile-frame"><img src="images/scopes_1.1.2.png" alt="Interior, dusk" style="width:100%;height:100%;object-fit:cover;"><span class="tile-index" style="position:absolute;top:16px;left:16px;"></span></div>
-        <div class="tile-info">
-          <div class="tile-title">NYFA-"Montage" Project</div>
-          
-          <div class="tile-meta">
-            <div><span>Camera</span><span>RED Komodo 6K</span></div>
-            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
-            
-          </div>
-        </div>
-      </div>
-
-      <div class="tile">
-        <div class="tile-frame"><img src="images/ikka.png" alt="Coastal wide" style="width:100%;height:100%;object-fit:cover;"><span class="tile-index" style="position:absolute;top:16px;left:16px;"></span></div>
-        <div class="tile-info">
-          <div class="tile-title">Aegis of The Abyss</div>
-          
-          <div class="tile-meta">
-            <div><span>Camera</span><span>Canon EOS C100 MK I</span></div>
-            <div><span>Lens</span><span>Canon EF-S 18-55mm</span></div>
-           
-          </div>
-        </div>
-      </div>
-
-      <div class="tile">
-        <div class="tile-frame"><img src="images/plant.png" alt="Portrait, backlit" style="width:100%;height:100%;object-fit:cover;"><span class="tile-index" style="position:absolute;top:16px;left:16px;"></span></div>
-        <div class="tile-info">
-          <div class="tile-title">Aegis of The Abyss</div>
-         
-          <div class="tile-meta">
-            <div><span>Camera</span><span>Canon EOS C100 MK I</span></div>
-            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
-            
-          </div>
-        </div>
-      </div>
-
-      <div class="tile">
-        <div class="tile-frame"><img src="images/origami.png" alt="Warehouse static" style="width:100%;height:100%;object-fit:cover;"><span class="tile-index" style="position:absolute;top:16px;left:16px;"></span></div>
-        <div class="tile-info">
-          <div class="tile-title">Aegis of The Abyss</div>
-          
-          <div class="tile-meta">
-            <div><span>Camera</span><span>Canon EOS C100 MK I</span></div>
-            <div><span>Lens</span><span>Canon EF-S 18-55mm</span></div>
-            
-          </div>
-        </div>
-      </div>
-
-      <div class="tile">
-        <div class="tile-frame"><img src="images/Screenshot 2026-08-15 200217.png" alt="Fog study" style="width:100%;height:100%;object-fit:cover;"><span class="tile-index" style="position:absolute;top:16px;left:16px;"></span></div>
-        <div class="tile-info">
-          <div class="tile-title">KOMODO Test</div>
-          
-          <div class="tile-meta">
-            <div><span>Camera</span><span>RED Komodo 6K</span></div>
-            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
-            
-          </div>
-        </div>
-      </div>
-
-      <div class="tile">
-        <div class="tile-frame"><img src="images/Screenshot 2026-08-15 200244.png" alt="Night exterior" style="width:100%;height:100%;object-fit:cover;"><span class="tile-index" style="position:absolute;top:16px;left:16px;"></span></div>
-        <div class="tile-info">
-          <div class="tile-title">KOMODO Test</div>
-          
-          <div class="tile-meta">
-            <div><span>Camera</span><span>RED Komodo 6K</span></div>
-            <div><span>Lens</span><span>Zenith Helios 44-2 58mm</span></div>
-            
-          </div>
-        </div>
-      </div>
-
-    </div>
-  </div>
-</section>
-
-<section id="clips">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-eyebrow"></span>
+  <!-- ---------- CLIPS ---------- -->
+  <section class="section" id="clips">
+    <div class="wrap">
+      <div class="section-head">
         <h2 class="section-title">Clips</h2>
+        <p class="section-note">Hover to preview. Click to watch with sound.</p>
       </div>
-     
+
+      <div class="grid two">
+        <button class="frame" type="button">
+          <div class="frame-media">
+            <video src="clips/dive.mp4" muted loop playsinline preload="metadata"></video>
+            <span class="frame-play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Play</span>
+          </div>
+          <div class="caption">
+            <div class="caption-title">Komodo underwater test</div>
+            <div class="caption-gear">RED Komodo 6K / Sirui Nightwalker 35mm / DIY underwater housing</div>
+          </div>
+        </button>
+
+        <button class="frame" type="button">
+          <div class="frame-media">
+            <video src="clips/wallll.mov" muted loop playsinline preload="metadata"></video>
+            <span class="frame-play"><svg viewBox="0 0 24 24"><path d="M7 4v16l13-8z"/></svg>Play</span>
+          </div>
+          <div class="caption">
+            <div class="caption-title">Spider-Man</div>
+          </div>
+        </button>
+      </div>
     </div>
+  </section>
 
-    <div class="grid reveal">
-
-      <div class="tile">
-        <div class="tile-frame"><video src="clips/dive.mp4" style="width:100%;height:100%;object-fit:cover;" muted loop playsinline preload="metadata"></video><span class="tile-index" style="position:absolute;top:16px;left:16px;">CLIP — 01</span></div>
-        <div class="tile-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        <div class="tile-info">
-          <div class="tile-title">Komodo Underwater-Test</div>
-          <div class="tile-sub"></div>
-          <div class="tile-meta">
-            <div><span>Camera</span><span>RED Komodo 6k</span></div>
-            <div><span>Lens</span><span></span>Sirui Nightwalker 35mm</div>
-            <div><span>Rig</span><span>DIY Underwater Capsule</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="tile">
-        <div class="tile-frame"><video src="clips/wallll.mov" style="width:100%;height:100%;object-fit:cover;" muted loop playsinline preload="metadata"></video><span class="tile-index" style="position:absolute;top:16px;left:16px;">CLIP — 02</span></div>
-        <div class="tile-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        <div class="tile-info">
-          <div class="tile-title">Spider-Man</div>
-          <div class="tile-sub"></div>
-          <div class="tile-meta">
-            <!-- <div><span>Camera</span><span>Sony Venice 2</span></div>
-            <div><span>Lens</span><span>Zeiss Supreme Prime 50mm</span></div>
-            <div><span>Rig</span><span>Sticks, fluid head</span></div> -->
-          </div>
-        </div>
-      </div>
-
-      <!-- <div class="tile">
-        <div class="tile-frame"><video src="clips/clip-03.mp4" style="width:100%;height:100%;object-fit:cover;" muted loop playsinline preload="metadata"></video><span class="tile-index" style="position:absolute;top:16px;left:16px;">CLIP — 03</span></div>
-        <div class="tile-play"><svg viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg></div>
-        <div class="tile-info">
-          <div class="tile-title">Reveal — Gimbal</div>
-          <div class="tile-sub">00:28 — 23.98fps</div>
-          <div class="tile-meta">
-            <div><span>Camera</span><span>RED Komodo 6K</span></div>
-            <div><span>Lens</span><span>Sigma Cine 35mm T1.5</span></div>
-            <div><span>Rig</span><span>DJI RS3 Pro</span></div>
-          </div>
-        </div>
-      </div> -->
-
-    </div>
-  </div>
-</section>
-
-<section id="vfx">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-eyebrow"></span>
+  <!-- ---------- VFX ---------- -->
+  <section class="section" id="vfx">
+    <div class="wrap">
+      <div class="section-head">
         <h2 class="section-title">VFX — before / after</h2>
+        <p class="section-note">Drag across each shot to compare the original with the final comp.</p>
       </div>
-      
+
+      <div class="shots">
+
+        <article class="shot">
+          <div class="shot-copy">
+            <h3 class="shot-title">CG car comp</h3>
+            <p class="shot-what">Camera solve, CG car integration and compositing.</p>
+            <dl class="specs">
+              <dt>Software</dt><dd>Blender, After Effects</dd>
+              <dt>Track</dt><dd>3D camera solve</dd>
+              <dt>Time</dt><dd>~2 hrs</dd>
+              <dt>Car model</dt><dd>wirewheels-club</dd>
+            </dl>
+          </div>
+          <div class="compare" data-compare>
+            <img src="vfx/before must.png" alt="Car shot, original plate">
+            <img class="after" src="vfx/must afteer.png" alt="Car shot, final comp">
+            <span class="compare-tag l">Before</span>
+            <span class="compare-tag r">After</span>
+            <div class="compare-line"></div>
+            <div class="compare-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: CG car comp">
+          </div>
+        </article>
+
+        <article class="shot">
+          <div class="shot-copy">
+            <h3 class="shot-title">Set extension</h3>
+            <p class="shot-what">3D modeling, texturing, rotoscoping and compositing.</p>
+            <dl class="specs">
+              <dt>Software</dt><dd>Blender, After Effects</dd>
+              <dt>Track</dt><dd>3D camera solve</dd>
+              <dt>Time</dt><dd>~4 hrs</dd>
+            </dl>
+          </div>
+          <div class="compare" data-compare>
+            <img src="vfx/1.png" alt="Set extension, original plate">
+            <img class="after" src="vfx/9.png" alt="Set extension, final comp">
+            <span class="compare-tag l">Before</span>
+            <span class="compare-tag r">After</span>
+            <div class="compare-line"></div>
+            <div class="compare-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: set extension">
+          </div>
+        </article>
+
+        <article class="shot">
+          <div class="shot-copy">
+            <h3 class="shot-title">Fully CG scene</h3>
+            <p class="shot-what">Rigging, animation and rendering.</p>
+            <dl class="specs">
+              <dt>Software</dt><dd>Blender, DaVinci Resolve</dd>
+              <dt>Time</dt><dd>~6 hrs</dd>
+            </dl>
+          </div>
+          <div class="compare" data-compare>
+            <img src="vfx/sp_0064.png" alt="Fully CG scene, untextured">
+            <img class="after" src="vfx/spidey after.png" alt="Fully CG scene, final render">
+            <span class="compare-tag l">Before</span>
+            <span class="compare-tag r">After</span>
+            <div class="compare-line"></div>
+            <div class="compare-knob"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div>
+            <input type="range" min="0" max="100" value="50" aria-label="Compare before and after: fully CG scene">
+          </div>
+        </article>
+
+      </div>
     </div>
+  </section>
 
-    <div class="vfx-list">
-
-      <div class="vfx-item reveal">
-        <div class="vfx-copy">
-          <span class="tile-index"></span>
-          <h3 class="vfx-title">VFX Comp</h3>
-          <p class="vfx-desc"></p>
-          <div class="vfx-meta">
-            <span><span>Software:</span> Blender, Adobe After Effects</span>
-            <span><span>Track:</span>3D camera solve</span>
-            <span><span>Time:</span> ~2 hrs </span>
-            <span></span>3D Model by:</span> wirewheels-club</span>
-          </div>
-        </div>
-        <div class="vfx-slider" data-vfx>
-          <div class="vfx-pane vfx-before"><img src="vfx/must afteer.png" alt="Sky replacement — before" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><span class="vfx-tag" style="position:relative;">After</span></div>
-          <div class="vfx-pane vfx-after"><img src="vfx/before must.png" alt="Sky replacement — after" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><span class="vfx-tag" style="position:relative;">Before</span></div>
-          <div class="vfx-handle-track">
-            <div class="vfx-handle-line"></div>
-            <div class="vfx-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div>
-          </div>
-          <input class="vfx-range" type="range" min="0" max="100" value="50" step="1" aria-label="Before and after comparison slider">
-        </div>
+  <!-- ---------- PLUGINS ---------- -->
+  <section class="section" id="plugins">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">Nuke plugins</h2>
+        <p class="section-note">Tools I built for my own comps. Free to download and use.</p>
       </div>
-
-      <div class="vfx-item reveal">
-        <div class="vfx-copy">
-          <span class="tile-index"></span>
-          <h3 class="vfx-title">Set extension</h3>
-          <p class="vfx-desc">3D Modeling, Texturing, Rotoscoping, Compositing</p>
-          <div class="vfx-meta">
-            <span><span>Software:</span> Blender,Adobe After Effects</span>
-            <span><span>Track:</span> 3D camera solve</span>
-            <span><span>Time:</span> ~4 hrs</span>
-            
-          </div>
-        </div>
-        <div class="vfx-slider" data-vfx>
-          <div class="vfx-pane vfx-before"><img src="vfx/9.png" alt="Set extension — before" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><span class="vfx-tag" style="position:relative;">After</span></div>
-          <div class="vfx-pane vfx-after"><img src="vfx/1.png" alt="Set extension — after" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><span class="vfx-tag" style="position:relative;">Before</span></div>
-          <div class="vfx-handle-track">
-            <div class="vfx-handle-line"></div>
-            <div class="vfx-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div>
-          </div>
-          <input class="vfx-range" type="range" min="0" max="100" value="50" step="1" aria-label="Before and after comparison slider">
-        </div>
-      </div>
-
-      <div class="vfx-item reveal">
-        <div class="vfx-copy">
-          <span class="tile-index"></span>
-          <h3 class="vfx-title">Fully CG Scene</h3>
-          <p class="vfx-desc">Rigging and Animating</p>
-          <div class="vfx-meta">
-            <span><span>Software:</span> Blender, DaVinci Resolve</span>
-            
-            <span><span>Time:</span> ~6 hrs</span>
-          </div>
-        </div>
-        <div class="vfx-slider" data-vfx>
-          <div class="vfx-pane vfx-before"><img src="vfx/spidey after.png" alt="Cleanup and comp — before" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><span class="vfx-tag" style="position:relative;">After</span></div>
-          <div class="vfx-pane vfx-after"><img src="vfx/sp_0064.png" alt="Cleanup and comp — after" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;"><span class="vfx-tag" style="position:relative;">Before</span></div>
-          <div class="vfx-handle-track">
-            <div class="vfx-handle-line"></div>
-            <div class="vfx-handle"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 6l-5 6 5 6M15 6l5 6-5 6"/></svg></div>
-          </div>
-          <input class="vfx-range" type="range" min="0" max="100" value="50" step="1" aria-label="Before and after comparison slider">
-        </div>
-      </div>
-
+      <!-- Cards are generated from plugins/plugins.js -->
+      <div id="plugin-list"></div>
     </div>
-  </div>
-</section>
+  </section>
 
-<section id="plugins">
+</main>
+
+<footer class="footer" id="contact">
   <div class="wrap">
-    <div class="section-head reveal">
-      <div>
-        <span class="section-eyebrow">Free tools</span>
-        <h2 class="section-title">Nuke Plugins</h2>
-      </div>
-      <p class="section-note">Tools I built for my own comps. Free to download and use.</p>
-    </div>
-
-    <!-- Cards are generated from plugins/plugins.js -->
-    <div class="plugin-list" id="plugin-list"></div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="wrap">
-    <h2 class="footer-title">Let's shoot<br>something — <a href="mailto:Alexander@treliazori.com">Alexander@treliazori.com</a></h2>
+    <h2 class="footer-title">Let’s shoot something.</h2>
+    <a class="footer-mail" href="mailto:alexander@treliazori.com">alexander@treliazori.com</a>
     <div class="footer-grid">
       <span>© 2026 TRELIAZORI</span>
-      <div class="footer-links">
-        <a href="#">Instagram</a>
-        <a href="#">Vimeo</a>
-        <a href="#">IMDB</a>
-      </div>
+      <a href="https://www.instagram.com/alexander.chikvaidze/" target="_blank" rel="noopener">Instagram</a>
     </div>
   </div>
 </footer>
 
-<div class="lightbox" id="lightbox" aria-hidden="true">
-  <button class="lightbox-close" id="lightbox-close" aria-label="Close">✕</button>
-  <div class="lightbox-content"></div>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Enlarged view" aria-hidden="true">
+  <button class="lightbox-close" id="lightbox-close" type="button">Close</button>
+  <div>
+    <div class="lightbox-media" id="lightbox-media"></div>
+    <div class="lightbox-cap" id="lightbox-cap"></div>
+  </div>
 </div>
-
-<script>
-
-  // ---------- HERO PHOTO SLIDESHOW ----------
-  // Put your hero photos in a folder named "hero" next to this file,
-  // then list the filenames below (any number, any order).
-  var heroImages = [
-    'hero/1.png',
-    'hero/2.png',
-    'hero/3.png',
-    'hero/4.png'
-  ];
-  var HERO_SLIDE_SECONDS = 5.5; // how long each photo stays on screen
-
-  (function(){
-    var heroBg = document.getElementById('hero-bg');
-    if(!heroBg || !heroImages.length) return;
-
-    heroImages.forEach(function(src){
-      var img = document.createElement('img');
-      img.src = src;
-      img.alt = '';
-      heroBg.appendChild(img);
-    });
-
-    var slides = heroBg.querySelectorAll('img');
-    var current = 0;
-
-    // double rAF so the browser paints the initial state before we
-    // add .active — otherwise the very first fade/zoom won't animate
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        slides[0].classList.add('active');
-      });
-    });
-
-    if(slides.length > 1){
-      setInterval(function(){
-        slides[current].classList.remove('active');
-        current = (current + 1) % slides.length;
-        slides[current].classList.add('active');
-      }, HERO_SLIDE_SECONDS * 1000);
-    }
-  })();
-
-  var nav = document.getElementById('nav');
-  window.addEventListener('scroll', function(){
-    nav.classList.toggle('scrolled', window.scrollY > 40);
-  }, {passive:true});
-
-  var reveals = document.querySelectorAll('.reveal');
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      if(e.isIntersecting){
-        e.target.classList.add('in');
-        io.unobserve(e.target);
-      }
-    });
-  }, {threshold:0.14});
-  reveals.forEach(function(el){ io.observe(el); });
-
-  var lightbox = document.getElementById('lightbox');
-  var lightboxContent = lightbox.querySelector('.lightbox-content');
-
-  function openLightbox(tile){
-    var media = tile.querySelector('.tile-frame img, .tile-frame video');
-    if(!media) return;
-    lightboxContent.innerHTML = '';
-    var clone;
-    if(media.tagName === 'IMG'){
-      clone = document.createElement('img');
-      clone.src = media.src;
-      clone.alt = media.alt || '';
-    } else {
-      clone = document.createElement('video');
-      clone.src = media.currentSrc || media.src;
-      clone.controls = true;
-      clone.autoplay = true;
-      clone.loop = true;
-      clone.playsInline = true;
-    }
-    lightboxContent.appendChild(clone);
-    lightbox.classList.add('open');
-    lightbox.setAttribute('aria-hidden', 'false');
-  }
-
-  function closeLightbox(){
-    lightbox.classList.remove('open');
-    lightbox.setAttribute('aria-hidden', 'true');
-    var v = lightboxContent.querySelector('video');
-    if(v) v.pause();
-    lightboxContent.innerHTML = '';
-  }
-
-  document.querySelectorAll('.tile').forEach(function(tile){
-    tile.setAttribute('tabindex', '0');
-    tile.setAttribute('role', 'button');
-    tile.setAttribute('aria-label', 'Open enlarged view');
-    tile.addEventListener('click', function(){ openLightbox(tile); });
-    tile.addEventListener('keydown', function(e){
-      if(e.key === 'Enter' || e.key === ' '){
-        e.preventDefault();
-        openLightbox(tile);
-      }
-    });
-  });
-
-  document.getElementById('lightbox-close').addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', function(e){
-    if(e.target === lightbox) closeLightbox();
-  });
-  document.addEventListener('keydown', function(e){
-    if(e.key === 'Escape') closeLightbox();
-  });
-
-  document.querySelectorAll('[data-vfx]').forEach(function(slider){
-    var after = slider.querySelector('.vfx-after');
-    var track = slider.querySelector('.vfx-handle-track');
-    var range = slider.querySelector('.vfx-range');
-
-    function set(val){
-      after.style.clipPath = 'inset(0 0 0 ' + val + '%)';
-      track.style.left = val + '%';
-    }
-
-    range.addEventListener('input', function(){
-      set(range.value);
-    });
-
-    set(50);
-  });
-
-</script>
 
 <script src="plugins/plugins.js"></script>
 <script>
+(function(){
 
-  // ---------- NUKE PLUGINS ----------
-  (function(){
-    var list = document.getElementById('plugin-list');
-    var plugins = window.TRELIAZORI_PLUGINS || [];
-    if(!list) return;
-    if(!plugins.length){
-      document.getElementById('plugins').style.display = 'none';
-      return;
+  // ---------- HERO SLIDESHOW ----------
+  // Put hero photos in the "hero" folder and list them here.
+  var heroImages = ['hero/1.png', 'hero/2.png', 'hero/3.png', 'hero/4.png'];
+  var HERO_SLIDE_SECONDS = 5.5;
+
+  var heroBg = document.getElementById('hero-bg');
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  heroImages.forEach(function(src, i){
+    var img = document.createElement('img');
+    img.src = src;
+    img.alt = '';
+    if(i > 0) img.loading = 'lazy';
+    heroBg.appendChild(img);
+  });
+  var slides = heroBg.querySelectorAll('img');
+  var cur = 0;
+  requestAnimationFrame(function(){ requestAnimationFrame(function(){ slides[0] && slides[0].classList.add('on'); }); });
+  if(slides.length > 1 && !reduce){
+    setInterval(function(){
+      slides[cur].classList.remove('on');
+      cur = (cur + 1) % slides.length;
+      slides[cur].classList.add('on');
+    }, HERO_SLIDE_SECONDS * 1000);
+  }
+
+  // ---------- NAV: solid once you scroll, highlight current section ----------
+  var nav = document.getElementById('nav');
+  function onScroll(){ nav.classList.toggle('solid', window.scrollY > 40); }
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var links = document.querySelectorAll('.nav-links a');
+  if('IntersectionObserver' in window){
+    var spy = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if(!e.isIntersecting) return;
+        links.forEach(function(a){ a.classList.toggle('current', a.getAttribute('href') === '#' + e.target.id); });
+      });
+    }, {rootMargin:'-45% 0px -50% 0px'});
+    ['stills','clips','vfx','plugins','contact'].forEach(function(id){
+      var el = document.getElementById(id); if(el) spy.observe(el);
+    });
+  }
+
+  // ---------- CLIP PREVIEW ON HOVER ----------
+  document.querySelectorAll('.frame video').forEach(function(v){
+    var f = v.closest('.frame');
+    f.addEventListener('mouseenter', function(){ if(!reduce){ var p = v.play(); if(p) p.catch(function(){}); } });
+    f.addEventListener('mouseleave', function(){ v.pause(); });
+  });
+
+  // ---------- LIGHTBOX ----------
+  var box = document.getElementById('lightbox');
+  var boxMedia = document.getElementById('lightbox-media');
+  var boxCap = document.getElementById('lightbox-cap');
+  var lastFocus = null;
+
+  function openBox(frame){
+    var media = frame.querySelector('.frame-media img, .frame-media video');
+    if(!media) return;
+    lastFocus = frame;
+    boxMedia.innerHTML = '';
+    var el;
+    if(media.tagName === 'IMG'){
+      el = document.createElement('img');
+      el.src = media.currentSrc || media.src;
+      el.alt = media.alt;
+    } else {
+      media.pause();
+      el = document.createElement('video');
+      el.src = media.currentSrc || media.src;
+      el.controls = true;
+      el.autoplay = true;
+      el.playsInline = true;
     }
+    boxMedia.appendChild(el);
+    var t = frame.querySelector('.caption-title');
+    var g = frame.querySelector('.caption-gear');
+    var gear = g ? g.textContent : Array.prototype.map.call(frame.querySelectorAll('.tile-gear div span:last-child'), function(x){ return x.textContent; }).join(' / ');
+    boxCap.textContent = (t ? t.textContent : '') + (gear ? '  —  ' + gear : '');
+    box.classList.add('open');
+    box.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    document.getElementById('lightbox-close').focus();
+  }
+  function closeBox(){
+    var v = boxMedia.querySelector('video');
+    if(v) v.pause();
+    box.classList.remove('open');
+    box.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    setTimeout(function(){ if(!box.classList.contains('open')) boxMedia.innerHTML = ''; }, 300);
+    if(lastFocus) lastFocus.focus();
+  }
+  document.querySelectorAll('.frame').forEach(function(f){
+    f.addEventListener('click', function(){ openBox(f); });
+  });
+  document.getElementById('lightbox-close').addEventListener('click', closeBox);
+  box.addEventListener('click', function(e){ if(e.target === box) closeBox(); });
+  document.addEventListener('keydown', function(e){
+    if(e.key === 'Escape' && box.classList.contains('open')) closeBox();
+  });
 
-    function esc(t){
-      var d = document.createElement('div');
-      d.textContent = t == null ? '' : String(t);
-      return d.innerHTML;
+  // ---------- BEFORE / AFTER ----------
+  document.querySelectorAll('[data-compare]').forEach(function(c){
+    var after = c.querySelector('.after');
+    var line = c.querySelector('.compare-line');
+    var knob = c.querySelector('.compare-knob');
+    var range = c.querySelector('input');
+    function set(v){
+      after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
+      line.style.left = v + '%';
+      knob.style.left = v + '%';
     }
+    range.addEventListener('input', function(){ set(range.value); });
+    set(range.value);
+  });
 
-    plugins.forEach(function(p){
-      var card = document.createElement('div');
-      card.className = 'plugin-card reveal';
-      var fileName = (p.file || '').split('/').pop();
-      card.innerHTML =
-        '<div>' +
-          '<div class="plugin-top">' +
-            '<h3 class="plugin-name">' + esc(p.name) + '</h3>' +
-            '<span class="plugin-version">v' + esc(p.version) + '</span>' +
-          '</div>' +
-          '<p class="plugin-desc">' + esc(p.description) + '</p>' +
-          '<ul class="plugin-features">' +
-            (p.features || []).map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') +
-          '</ul>' +
-          '<div class="plugin-compat">' + esc(p.compatibility) + (p.date ? ' · ' + esc(p.date) : '') + '</div>' +
+  // ---------- NUKE PLUGINS (from plugins/plugins.js) ----------
+  var list = document.getElementById('plugin-list');
+  var plugins = window.TRELIAZORI_PLUGINS || [];
+  if(!plugins.length){
+    document.getElementById('plugins').hidden = true;
+    var pl = document.querySelector('.nav-links a[href="#plugins"]');
+    if(pl) pl.hidden = true;
+  }
+
+  function esc(t){
+    var d = document.createElement('div');
+    d.textContent = t == null ? '' : String(t);
+    return d.innerHTML;
+  }
+
+  plugins.forEach(function(p){
+    var card = document.createElement('article');
+    card.className = 'plugin';
+    var fileName = (p.file || '').split('/').pop();
+    card.innerHTML =
+      '<div>' +
+        '<div class="plugin-top">' +
+          '<h3 class="plugin-name">' + esc(p.name) + '</h3>' +
+          '<span class="plugin-version">v' + esc(p.version) + '</span>' +
         '</div>' +
-        '<div class="plugin-side">' +
-          '<a class="plugin-download" href="' + esc(p.file) + '" download="' + esc(fileName) + '">' +
-            '<svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V4h4v6h4zM5 18h14v2H5z"/></svg>Download' +
-          '</a>' +
-          '<span class="plugin-install-label">Install</span>' +
-          '<ol class="plugin-steps">' +
-            '<li>Unzip and copy the <code>.py</code> file into your <code>.nuke</code> folder.</li>' +
+        '<p class="plugin-desc">' + esc(p.description) + '</p>' +
+        ((p.features && p.features.length) ?
+          '<ul class="plugin-features">' + p.features.map(function(f){ return '<li>' + esc(f) + '</li>'; }).join('') + '</ul>' : '') +
+        (p.compatibility ? '<p class="plugin-compat">Works with ' + esc(p.compatibility) + '.</p>' : '') +
+      '</div>' +
+      '<div class="plugin-side">' +
+        '<a class="btn" href="' + esc(p.file) + '" download="' + esc(fileName) + '">' +
+          '<svg viewBox="0 0 24 24"><path d="M12 16l-6-6h4V3h4v7h4zM4 19h16v2H4z"/></svg>Download' +
+        '</a>' +
+        (p.install ?
+        '<div class="install">' +
+          '<h4>Install</h4>' +
+          '<ol>' +
+            '<li>Unzip it and copy the <code>.py</code> file into your <code>.nuke</code> folder.</li>' +
             '<li>Add these lines to <code>.nuke/menu.py</code>:</li>' +
           '</ol>' +
-          '<div class="plugin-code"><button class="plugin-copy" type="button">COPY</button><div class="plugin-code-scroll">' + esc(p.install) + '</div></div>' +
-          '<ol class="plugin-steps" start="3"><li>Restart Nuke, press <code>Tab</code> and search for the tool.</li></ol>' +
-        '</div>';
-      list.appendChild(card);
-      io.observe(card);
+          '<div class="code"><pre>' + esc(p.install) + '</pre><button class="copy" type="button">Copy</button></div>' +
+          '<ol start="3"><li>Restart Nuke, press <code>Tab</code> and search for the tool.</li></ol>' +
+        '</div>' : '') +
+      '</div>';
+    list.appendChild(card);
 
-      var btn = card.querySelector('.plugin-copy');
-      btn.addEventListener('click', function(){
-        var text = p.install || '';
-        function done(){ btn.textContent = 'COPIED'; setTimeout(function(){ btn.textContent = 'COPY'; }, 1500); }
-        if(navigator.clipboard && window.isSecureContext){
-          navigator.clipboard.writeText(text).then(done);
-        } else {
-          var ta = document.createElement('textarea');
-          ta.value = text; document.body.appendChild(ta); ta.select();
-          try{ document.execCommand('copy'); done(); }catch(e){}
-          document.body.removeChild(ta);
-        }
-      });
+    var btn = card.querySelector('.copy');
+    if(btn) btn.addEventListener('click', function(){
+      var text = p.install || '';
+      function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy'; }, 1500); }
+      if(navigator.clipboard && window.isSecureContext){
+        navigator.clipboard.writeText(text).then(done);
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand('copy'); done(); }catch(e){}
+        document.body.removeChild(ta);
+      }
     });
-  })();
+  });
 
+})();
 </script>
 
 </body>
