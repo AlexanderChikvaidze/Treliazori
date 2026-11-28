@@ -484,6 +484,43 @@
   }
   .copy:hover{color:var(--ink);border-color:var(--ink);}
 
+  /* ---------- SKILLS & SOFTWARE ---------- */
+  #software .section-head{display:block;text-align:center;}
+  #software .section-title{font-size:clamp(40px, 6vw, 84px);}
+  .skills{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:clamp(28px, 4vw, 52px);
+  }
+  .skill-row{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:clamp(28px, 4vw, 60px);
+  }
+  .skill{
+    width:clamp(56px, 6vw, 88px);
+    height:clamp(56px, 6vw, 88px);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    transition:transform .25s ease;
+  }
+  .skill:hover{transform:translateY(-4px);}
+  .skill img{max-width:100%;max-height:100%;object-fit:contain;}
+  /* shown until a logo file is added to the logos folder */
+  .skill-fallback{
+    width:100%;height:100%;
+    display:flex;align-items:center;justify-content:center;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:18%;
+    font-family:var(--font-mono);
+    font-size:clamp(14px, 1.4vw, 19px);
+    color:var(--ink);
+  }
+
   /* ---------- FOOTER ---------- */
   .footer{border-top:1px solid var(--line);padding:clamp(64px, 10vw, 140px) 0 40px;}
   .footer-title{
@@ -795,6 +832,17 @@
     </div>
   </section>
 
+  <!-- ---------- SKILLS & SOFTWARE ---------- -->
+  <!-- Logos load from the "logos" folder. The list is in the script at the bottom of this file. -->
+  <section class="section" id="software">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title">software  </h2>
+      </div>
+      <div class="skills" id="skills"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer class="footer" id="contact">
@@ -936,6 +984,61 @@
     }
     range.addEventListener('input', function(){ set(range.value); });
     set(range.value);
+  });
+
+  // ---------- SKILLS & SOFTWARE ----------
+  // Put each logo file in the "logos" folder with the file name shown here.
+  // To add a program, copy one line and change the name, file and short label.
+  var software = [
+    { group: 'Compositing, VFX and 3D', items: [
+      { name: 'Nuke',              file: 'logos/nuke.png',              short: 'Nk' },
+      { name: 'After Effects',     file: 'logos/after-effects.png',     short: 'Ae' },
+      { name: 'SynthEyes',         file: 'logos/syntheyes.webp',         short: 'Sy' },
+      { name: 'Blender',           file: 'logos/blender.webp',           short: 'Bl' },
+      { name: 'Unreal Engine',     file: 'logos/unreal-engine.png',     short: 'UE' },
+      { name: 'EmberGen',          file: 'logos/embergen.png',          short: 'Eg' },
+      { name: 'LiquiGen',          file: 'logos/liquigen.png',          short: 'Lg' },
+      { name: 'Substance Painter', file: 'logos/substance-painter.webp', short: 'Pt' }
+    ]},
+    { group: 'Editing & color', items: [
+      { name: 'Media Composer',    file: 'logos/media-composer.webp',    short: 'MC' },
+      { name: 'Premiere Pro',      file: 'logos/premiere-pro.png',      short: 'Pr' },
+      { name: 'DaVinci Resolve',   file: 'logos/davinci-resolve.png',   short: 'DR' }
+    ]},
+    { group: 'Image & sound', items: [
+      { name: 'Photoshop',         file: 'logos/photoshop.png',         short: 'Ps' },
+      { name: 'Audition',          file: 'logos/audition.png',          short: 'Au' }
+    ]}
+  ];
+
+  // Each group becomes one centered row of logos (names show on hover).
+  var skillsEl = document.getElementById('skills');
+  software.forEach(function(g){
+    var row = document.createElement('div');
+    row.className = 'skill-row';
+    row.setAttribute('role', 'list');
+    row.setAttribute('aria-label', g.group);
+    g.items.forEach(function(it){
+      var cell = document.createElement('div');
+      cell.className = 'skill';
+      cell.setAttribute('role', 'listitem');
+      cell.title = it.name;
+      var img = document.createElement('img');
+      img.src = it.file;
+      img.alt = it.name;
+      img.loading = 'lazy';
+      img.onerror = function(){
+        var fb = document.createElement('div');
+        fb.className = 'skill-fallback';
+        fb.setAttribute('role', 'img');
+        fb.setAttribute('aria-label', it.name);
+        fb.textContent = it.short;
+        cell.replaceChild(fb, img);
+      };
+      cell.appendChild(img);
+      row.appendChild(cell);
+    });
+    skillsEl.appendChild(row);
   });
 
   // ---------- NUKE PLUGINS (from plugins/plugins.js) ----------
