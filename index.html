@@ -544,6 +544,22 @@
     color:var(--ink);
   }
 
+  /* Toolkit on phones: cap each row to the width of exactly 3 logos so every
+     group wraps 3-across and each row (full or partial) stays centered —
+     no lone icon stranded in the middle. */
+  @media(max-width:560px){
+    .skill-row{
+      gap:clamp(22px, 6vw, 40px);
+      max-width:calc(3 * clamp(56px, 20vw, 80px) + 2 * clamp(22px, 6vw, 40px) + 4px);
+      margin-left:auto;
+      margin-right:auto;
+    }
+    .skill{
+      width:clamp(56px, 20vw, 80px);
+      height:clamp(56px, 20vw, 80px);
+    }
+  }
+
   /* ---------- FOOTER ---------- */
   .footer{border-top:1px solid var(--line);padding:clamp(64px, 10vw, 140px) 0 40px;}
   .footer-title{
